@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d5c55">
+<title>کاتالوگ چینی بهداشتی آداسا</title>
+<style>
+:root{--teal:#0d5c55;--teal2:#0a4a44;--teal3:#12756c;--cream:#f7f3ec;--ink:#1c2422;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--teal);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;border:none;background:none;cursor:pointer}
+.screen{display:none;min-height:100vh;min-height:100dvh;flex-direction:column}
+.screen.on{display:flex}
+#s-welcome{background:radial-gradient(120% 90% at 50% 0%,#12877c 0%,var(--teal) 55%,var(--teal2) 100%);align-items:center;justify-content:center;text-align:center;padding:32px 24px;position:relative}
+.logo-card{background:#fff;border-radius:28px;padding:24px 30px;margin:0 auto 26px;box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:320px;width:100%}
+.logo-card img{width:100%;max-width:240px;height:auto;margin:0 auto;object-fit:contain}
+.logo-fallback{display:none}
+.logo-fallback .circ{width:96px;height:96px;border-radius:50%;border:6px solid #29b6c8;margin:0 auto 14px;position:relative;overflow:hidden}
+.logo-fallback .circ::after{content:"";position:absolute;inset:26% 14% 40%;border-radius:50% 50% 0 0;border-bottom:6px solid #29b6c8;transform:rotate(-12deg)}
+.logo-fallback b{display:block;font-size:1.7rem;letter-spacing:3px;color:#222;font-weight:800}
+.logo-fallback small{display:block;font-size:.72rem;letter-spacing:2px;color:#888;margin-top:2px}
+.logo-card img.broken{display:none}
+.logo-card .logo-fallback.show{display:block}
+.wl-kicker{color:#a8d5cd;font-size:.85rem;letter-spacing:4px;margin-bottom:10px}
+.wl-title{color:#fff;font-size:2rem;font-weight:800;line-height:1.6;margin-bottom:8px}
+.wl-sub{color:#cfe6e2;font-size:.95rem;margin-bottom:40px;max-width:340px}
+.btn-start{background:var(--cream);color:var(--teal2);font-weight:800;font-size:1.15rem;padding:16px 64px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.btn-start:active{transform:scale(.95)}
+.wl-note{position:absolute;bottom:26px;color:#8fbdb6;font-size:.78rem}
+#s-menu{background:radial-gradient(120% 100% at 50% 0%,#0f6b62 0%,var(--teal2) 70%);padding:26px 20px 34px}
+.m-head{display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:26px}
+.m-head .brand{font-weight:800;font-size:1.25rem}
+.m-head .brand small{display:block;font-size:.7rem;color:#9fcdc5;font-weight:400}
+.icon-home{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.menu-list{display:flex;flex-direction:column;gap:16px;max-width:420px;margin:0 auto}
+.mi{background:var(--cream);border-radius:22px;padding:22px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s;text-align:right;width:100%}
+.mi:active{transform:scale(.97)}
+.mi .ic{width:56px;height:56px;border-radius:16px;background:var(--teal);color:#fff;font-size:1.5rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mi h3{font-size:1.15rem;font-weight:800;color:var(--teal2)}
+.mi p{font-size:.82rem;color:#5c6b67;margin-top:2px}
+.mi .en{margin-inline-start:auto;color:#b8c4c0;font-size:.72rem;letter-spacing:1px;flex-shrink:0}
+#s-valhang,#s-products{background:var(--cream)}
+.topbar{position:sticky;top:0;z-index:30;background:var(--teal);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.back{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.topbar h2{font-size:1.1rem;font-weight:800}
+.topbar small{display:block;font-size:.7rem;color:#a8d5cd;font-weight:400}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:#fff;border:1.5px solid #d8d2c6;color:#4a5652;border-radius:999px;padding:9px 18px;font-size:.85rem;font-weight:700;transition:.15s}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:14px 18px 40px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(28,36,34,.08);transition:transform .15s;text-align:right}
+.card:active{transform:scale(.97)}
+.ph{position:relative;padding-top:88%;background:#fff}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
+.card .cb{padding:12px 14px 14px;border-top:1px solid #f0ece3}
+.card h4{font-size:.92rem;font-weight:800;color:var(--teal2)}
+.card span{display:inline-block;margin-top:6px;font-size:.72rem;background:var(--cream);border:1px solid #e5ddcd;color:#7a6f57;border-radius:999px;padding:3px 12px}
+#s-detail{background:var(--cream)}
+.d-img{background:#fff;padding:34px 22px;display:flex;justify-content:center;position:relative}
+.d-img img{max-height:46vh;object-fit:contain}
+.d-body{background:var(--cream);border-radius:28px 28px 0 0;margin-top:-24px;position:relative;padding:24px 22px 44px;min-height:40vh}
+.d-body h3{font-size:1.35rem;font-weight:800;color:var(--teal2)}
+.d-badge{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:4px 16px;font-size:.75rem;margin-bottom:10px}
+.d-feats{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.d-feats div{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#3d4a46}
+.d-feats div::before{content:"✓";width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:.7rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.d-actions{display:flex;gap:12px;margin-top:24px}
+.d-actions a{flex:1;text-align:center;padding:14px;border-radius:16px;font-weight:800;font-size:.95rem;color:#fff}
+.a-call{background:var(--teal)}
+.a-wa{background:#3aa76d}
+.a-back{background:#fff;border:1.5px solid #d8d2c6;color:#4a5652;margin-top:12px;width:100%;padding:14px;border-radius:16px;font-weight:700}
+#s-about{background:var(--cream)}
+.about-body{padding:24px 20px 44px}
+.ab-card{background:#fff;border-radius:20px;padding:20px 22px;margin-bottom:16px;box-shadow:0 4px 14px rgba(28,36,34,.07)}
+.ab-card h3{color:var(--teal2);font-size:1.05rem;font-weight:800;margin-bottom:10px}
+.ab-card p{font-size:.9rem;line-height:2;color:#3d4a46}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--teal);color:#fff;border-radius:18px;padding:16px 8px;text-align:center}
+.stat b{display:block;font-size:1.3rem;font-weight:800}
+.stat span{font-size:.7rem;color:#bfe0da}
+#s-contact{background:radial-gradient(120% 100% at 50% 0%,#0f6b62 0%,var(--teal2) 70%);padding:26px 20px 44px}
+.c-list{display:flex;flex-direction:column;gap:14px;max-width:420px;margin:22px auto 0}
+.ci{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;transition:.15s}
+.ci:active{transform:scale(.97);background:rgba(255,255,255,.13)}
+.ci .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.ci b{display:block;font-size:.95rem}
+.ci span{font-size:.75rem;color:#a8d5cd;direction:ltr;display:block;text-align:right}
+.c-addr{max-width:420px;margin:20px auto 0;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:16px 18px;color:#cfe6e2;font-size:.83rem;line-height:2;text-align:center}
+.c-addr b{color:#fff}
+</style>
+</head>
+<body>
+<section class="screen on" id="s-welcome">
+  <div class="logo-card">
+    <img src="https://adasasanitaryware.ir/wp-content/uploads/2022/03/logo-2.png" alt="ADASA sanitary ware" referrerpolicy="no-referrer" onerror="this.classList.add('broken');this.nextElementSibling.classList.add('show')">
+    <div class="logo-fallback"><div class="circ"></div><b>ADASA</b><small>sanitary ware</small></div>
+  </div>
+  <div class="wl-kicker">ADASA SANITARYWARE</div>
+  <h1 class="wl-title">کاتالوگ جامع محصولات</h1>
+  <p class="wl-sub">تولیدی چینی بهداشتی آداسا — کیفیت، تنوع و زیبایی در سرویس بهداشتی</p>
+  <button class="btn-start" onclick="go('s-menu')">شروع</button>
+  <div class="wl-note">برای ورود، دکمه «شروع» را لمس کنید</div>
+</section>
+<section class="screen" id="s-menu">
+  <div class="m-head"><div class="brand">آداسا<small>تولیدی چینی بهداشتی — بافق، یزد</small></div><button class="icon-home" onclick="go('s-welcome')">⌂</button></div>
+  <div class="menu-list">
+    <button class="mi" onclick="go('s-products')"><div class="ic">🚽</div><div><h3>محصولات توالت فرنگی</h3><p>۶ سری: آنجل، وال، ری، شارک، فایتر، کراب</p></div><div class="en">WC</div></button>
+    <button class="mi" onclick="go('s-valhang')"><div class="ic">🚽</div><div><h3>محصولات والهنگ</h3><p>سری والهنگ شل و والهنگ کورال</p></div><div class="en">VALHANG</div></button>
+    <button class="mi" onclick="go('s-about')"><div class="ic">✦</div><div><h3>درباره ما</h3><p>چرا چینی آداسا؟</p></div><div class="en">ABOUT US</div></button>
+    <button class="mi" onclick="go('s-contact')"><div class="ic">✆</div><div><h3>تماس با ما</h3><p>تلفن، واتساپ، اینستاگرام و آدرس کارخانه</p></div><div class="en">CONTACT US</div></button>
+  </div>
+</section>
+<section class="screen" id="s-products"><div class="topbar"><button class="back" onclick="go('s-menu')">‹</button><div><h2>محصولات توالت فرنگی</h2><small id="p-count"></small></div></div><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+<section class="screen" id="s-valhang"><div class="topbar"><button class="back" onclick="go('s-menu')">‹</button><div><h2>محصولات والهنگ</h2><small id="pl-count"></small></div></div><div class="chips" id="chips2"></div><div class="grid" id="grid2"></div></section>
+<section class="screen" id="s-detail">
+  <div class="topbar"><button class="back" onclick="backList()">‹</button><div><h2 id="d-title"></h2><small>ADASA SANITARYWARE</small></div></div>
+  <div class="d-img"><img id="d-img" alt=""></div>
+  <div class="d-body"><span class="d-badge" id="d-series"></span><h3 id="d-name"></h3>
+    <div class="d-feats"><div>سیستم تخلیه واش‌داون با فلاش‌تانک پُرفشار</div><div>چینی لعاب‌خورده درجه یک، مقاوم و ضدجذب</div><div>درپوش یووی مقاوم و لولاهای ضدزنگ</div><div>ضد بو و کاملاً بهداشتی</div></div>
+    <div class="d-actions"><a class="a-call" href="tel:09132526328">✆ تماس برای سفارش</a><a class="a-wa" href="https://wa.me/989132526328" target="_blank">واتساپ</a></div>
+    <button class="a-back" onclick="backList()">بازگشت</button>
+  </div>
+</section>
+<section class="screen" id="s-about">
+  <div class="topbar"><button class="back" onclick="go('s-menu')">‹</button><div><h2>درباره آداسا</h2><small>ABOUT ADASA</small></div></div>
+  <div class="about-body"><div class="stat-row"><div class="stat"><b>۸</b><span>سری محصول</span></div><div class="stat"><b>۴</b><span>رنگ و طرح</span></div><div class="stat"><b>۱۰۰٪</b><span>چینی درجه یک</span></div></div>
+    <div class="ab-card"><h3>تولیدی چینی بهداشتی آداسا</h3><p>کارخانه آداسا در شهر صنعتی بافق استان یزد، با تکیه بر دانش فنی روز و خط تولید مدرن، سرویس‌های بهداشتی باکیفیت را با قیمتی رقابتی به بازار عرضه می‌کند. هر قطعه پس از کنترل کیفی دقیق، بسته‌بندی و روانه بازار می‌شود.</p></div>
+    <div class="ab-card"><h3>چرا چینی آداسا؟</h3><p>• سیستم تخلیه واش‌داون با شست‌وشوی کامل و کم‌صدا<br>• لعاب ضدجذب و ضدجرم که سال‌ها سفید و براق می‌ماند<br>• تنوع بی‌نظیر رنگ‌بندی: سفید، طوسی، مشکی و طرح کلکته<br>• طراحی ارگونومیک و مدرن مناسب هر سبک سرویس<br>• قطعات یدکی و خدمات پس از فروش مطمئن</p></div>
+  </div>
+</section>
+<section class="screen" id="s-contact">
+  <div class="m-head"><div class="brand">تماس با ما<small>همراه شما هستیم</small></div><button class="icon-home" onclick="go('s-menu')">‹</button></div>
+  <div class="c-list">
+    <a class="ci" href="tel:09132526328"><div class="ic" style="background:var(--teal3)">✆</div><div><b>تلفن فروش و واتساپ</b><span>0913 252 6328</span></div></a>
+    <a class="ci" href="https://wa.me/989132526328" target="_blank"><div class="ic" style="background:#3aa76d">✆</div><div><b>واتساپ</b><span>+98 913 252 6328</span></div></a>
+    <a class="ci" href="https://instagram.com/chini_adasa" target="_blank"><div class="ic" style="background:#c13584">◎</div><div><b>اینستاگرام</b><span>@chini_adasa</span></div></a>
+    <a class="ci" href="mailto:info@adasasanitaryware.ir"><div class="ic" style="background:#8a6fbf">✉</div><div><b>ایمیل</b><span>info@adasasanitaryware.ir</span></div></a>
+  </div>
+  <div class="c-addr"><b>آدرس کارخانه:</b><br>استان یزد، شهرستان بافق، شهر صنعتی بافق<br>تولیدی چینی بهداشتی آداسا</div>
+</section>
+<script>
+var IMG='https://chinibehdashti-yazd.ir/shop-resources/xC5011PMDM/product-images/';
+var P=[
+ {n:'آنجل',c:'رنگ سفید',s:'آنجل',i:'1742084186_25327.jpg',g:'wc'},
+ {n:'آنجل',c:'رنگ مشکی',s:'آنجل',i:'1742084225_49005.jpg',g:'wc'},
+ {n:'آنجل',c:'طرح کلکته',s:'آنجل',i:'1742084289_26931.jpg',g:'wc'},
+ {n:'وال',c:'رنگ سفید',s:'وال',i:'1742083551_42767.jpg',g:'wc'},
+ {n:'وال',c:'رنگ طوسی',s:'وال',i:'1742083804_40172.jpg',g:'wc'},
+ {n:'وال',c:'رنگ مشکی',s:'وال',i:'1742083656_9139.jpg',g:'wc'},
+ {n:'ری',c:'رنگ سفید',s:'ری',i:'1741001172_30622.jpg',g:'wc'},
+ {n:'ری',c:'رنگ طوسی',s:'ری',i:'1742084544_49754.jpg',g:'wc'},
+ {n:'شارک',c:'رنگ سفید',s:'شارک',i:'1740944475_90146.jpg',g:'wc'},
+ {n:'شارک',c:'رنگ مشکی',s:'شارک',i:'1740961770_44568.jpg',g:'wc'},
+ {n:'فایتر',c:'رنگ سفید',s:'فایتر',i:'1744930021_91645.jpg',g:'wc'},
+ {n:'فایتر',c:'رنگ طوسی',s:'فایتر',i:'1744930459_48958.jpg',g:'wc'},
+ {n:'فایتر',c:'رنگ مشکی',s:'فایتر',i:'1744930078_63970.jpg',g:'wc'},
+ {n:'فایتر',c:'طرح کلکته',s:'فایتر',i:'1744930390_28749.jpg',g:'wc'},
+ {n:'کراب',c:'رنگ سفید',s:'کراب',i:'1783695859_1157168092.jpg',g:'wc'},
+ {n:'کراب',c:'رنگ طوسی',s:'کراب',i:'1783849372_1755987552.jpg',g:'wc'},
+ {n:'کراب',c:'رنگ مشکی',s:'کراب',i:'1783630372_6113556424.jpg',g:'wc'},
+ {n:'والهنگ شل',c:'رنگ سفید',s:'والهنگ شل',i:'1783849311_9800379307.png',g:'pl'},
+ {n:'والهنگ شل',c:'رنگ طوسی',s:'والهنگ شل',i:'1744626219_97782.jpg',g:'pl'},
+ {n:'والهنگ شل',c:'رنگ مشکی',s:'والهنگ شل',i:'1744626252_96697.jpg',g:'pl'},
+ {n:'والهنگ شل',c:'طرح کلکته',s:'والهنگ شل',i:'1744626188_13390.jpg',g:'pl'},
+ {n:'والهنگ کورال',c:'رنگ سفید',s:'والهنگ کورال',i:'1744626410_20007.jpg',g:'pl'},
+ {n:'والهنگ کورال',c:'رنگ طوسی',s:'والهنگ کورال',i:'1744626340_93022.jpg',g:'pl'},
+ {n:'والهنگ کورال',c:'رنگ مشکی',s:'والهنگ کورال',i:'1744626377_61088.jpg',g:'pl'},
+ {n:'والهنگ کورال',c:'طرح کلکته',s:'والهنگ کورال',i:'1744626305_93766.jpg',g:'pl'}
+];
+var SERIES_WC=['آنجل','وال','ری','شارک','فایتر','کراب'];
+var SERIES_PL=['والهنگ شل','والهنگ کورال'];
+var fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+var backTo='s-products';
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+function imgOf(p,size){return IMG+p.i+'?size='+size+'x'+size+'&rs=fit';}
+function cardHtml(p,idx){return '<div class="card" onclick="openP('+idx+')"><div class="ph"><img src="'+imgOf(p,600)+'" alt="'+p.n+'" loading="eager" referrerpolicy="no-referrer"></div><div class="cb"><h4>'+(p.g==='wc'?'توالت فرنگی':'والهنگ')+' آداسا مدل '+p.n+'</h4><span>'+p.c+'</span></div></div>';}
+var curWC='همه';var chips=document.getElementById('chips');
+['همه'].concat(SERIES_WC).forEach(function(s){var b=document.createElement('button');b.className='chip'+(s==='همه'?' on':'');b.textContent=s;b.onclick=function(){curWC=s;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');renderWC();};chips.appendChild(b);});
+function renderWC(){var list=P.filter(p=>p.g==='wc'&&(curWC==='همه'||p.s===curWC));document.getElementById('p-count').textContent=fa(list.length)+' محصول';document.getElementById('grid').innerHTML=list.map(p=>cardHtml(p,P.indexOf(p))).join('');}
+var curPL='همه';var chips2=document.getElementById('chips2');
+['همه'].concat(SERIES_PL).forEach(function(s){var b=document.createElement('button');b.className='chip'+(s==='همه'?' on':'');b.textContent=s;b.onclick=function(){curPL=s;document.querySelectorAll('#chips2 .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');renderPL();};chips2.appendChild(b);});
+function renderPL(){var list=P.filter(p=>p.g==='pl'&&(curPL==='همه'||p.s===curPL));document.getElementById('pl-count').textContent=fa(list.length)+' محصول';document.getElementById('grid2').innerHTML=list.map(p=>cardHtml(p,P.indexOf(p))).join('');}
+function openP(i){var p=P[i];backTo=p.g==='pl'?'s-valhang':'s-products';document.getElementById('d-title').textContent='آداسا مدل '+p.n;document.getElementById('d-img').src=imgOf(p,900);document.getElementById('d-img').setAttribute('referrerpolicy','no-referrer');document.getElementById('d-series').textContent='سری '+p.s;document.getElementById('d-name').textContent=(p.g==='wc'?'توالت فرنگی':'والهنگ')+' آداسا مدل '+p.n+' — '+p.c;go('s-detail');}
+function backList(){go(backTo);}
+renderWC();renderPL();
+</script>
+</body>
+</html>
