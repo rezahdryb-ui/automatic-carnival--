@@ -63,8 +63,10 @@ th{color:var(--ac);font-weight:700;background:var(--sf)}
     <label>کلید عمومی Supabase (anon / publishable key)</label>
     <input id="s-client" placeholder="eyJhbGciOi... (کلید عمومی)" autocomplete="off">
     <button class="btn" id="s-save">ذخیره تنظیمات</button>
-    <div id="google-signin" style="margin-top:16px;display:flex;justify-content:center"></div>
-    <p class="sub">برای ادامه با حساب Google وارد شوید. فقط حساب‌هایی که مدیر مجاز کرده است دسترسی خواهند داشت.</p>
+    <label>ایمیل Gmail</label>
+    <input id="login-email" type="email" placeholder="name@gmail.com" autocomplete="email" dir="ltr">
+    <button class="btn" id="email-login" style="margin-top:12px">ارسال لینک ورود به ایمیل</button>
+    <p class="sub">ایمیل خود را وارد کنید. لینک ورود برایتان ارسال می‌شود؛ فقط ایمیل‌هایی که مدیر مجاز کرده است امکان ورود دارند.</p>
     <div class="msg" id="s-msg"></div>
     <p class="sub">این تنظیمات فقط یک بار انجام می‌شود و در همین دستگاه ذخیره می‌ماند.</p>
   </div>
@@ -197,10 +199,10 @@ async function enter(){
  $('ustatus').textContent=p.email+(IS_ADMIN?' — مدیر':'');
  document.querySelectorAll('[data-admin-only]').forEach(x=>x.style.display=IS_ADMIN?'block':'none');show('p-inv');await loadPer();
 }
-$('google-signin').innerHTML='<button class="btn" id="google-login">ورود با حساب Google</button>';
+$('email-login').onclick=async()=>{if(!sb&&!init()){msg('s-msg','اتصال پایگاه داده آماده نیست.','er');return;}const email=$('login-email').value.trim().toLowerCase();if(!/^[^\s@]+@gmail\.com$/i.test(email)){msg('s-msg','لطفاً یک آدرس معتبر Gmail وارد کنید.','er');return;}const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)msg('s-msg',error.message,'er');else msg('s-msg','لینک ورود ارسال شد. صندوق ورودی و پوشه هرزنامه را بررسی کنید.');};
 $('gear').onclick=()=>{setup();$('s-api').value=CFG.url;$('s-client').value=CFG.key;};
-$('s-save').onclick=()=>{CFG.url=$('s-api').value.trim();CFG.key=$('s-client').value.trim();localStorage.setItem('krj_sb_url',CFG.url);localStorage.setItem('krj_sb_key',CFG.key);if(!init()){msg('s-msg','URL و anon key را بررسی کنید.','er');return;}msg('s-msg','تنظیمات ذخیره شد. اکنون ورود با Google را بزنید.');};
-document.addEventListener('click',async e=>{if(e.target.id==='google-login'){if(!sb&&!init()){msg('s-msg','ابتدا تنظیمات Supabase را ذخیره کنید.','er');return;}const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0],queryParams:{prompt:'select_account'}}});if(error)msg('s-msg',error.message,'er');}});
+$('s-save').onclick=()=>{CFG.url=$('s-api').value.trim();CFG.key=$('s-client').value.trim();localStorage.setItem('krj_sb_url',CFG.url);localStorage.setItem('krj_sb_key',CFG.key);if(!init()){msg('s-msg','URL و anon key را بررسی کنید.','er');return;}msg('s-msg','تنظیمات ذخیره شد. ایمیل Gmail خود را وارد کنید تا لینک ورود ارسال شود.');};
+
 const navBtns=[...document.querySelectorAll('nav button')];
 navBtns.forEach(b=>b.onclick=async()=>{navBtns.forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.p);if(b.dataset.p==='p-per'){await loadPer();if(IS_ADMIN)await loadUsers();}});
 ['i-amt','e-amt'].forEach(id=>$(id).addEventListener('input',e=>e.target.value=money(parse(e.target.value))));
