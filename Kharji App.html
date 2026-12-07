@@ -174,7 +174,7 @@ th{color:var(--ac);font-weight:700;background:var(--sf)}
 </main>
 
 <script>
-const CFG={url:localStorage.getItem('krj_sb_url')||'',key:localStorage.getItem('krj_sb_key')||''};
+const CFG={url:localStorage.getItem('krj_sb_url')||'https://egedatxfvsdhrztfoana.supabase.co',key:localStorage.getItem('krj_sb_key')||'sb_publishable_T1fK_SjkuTC9qIsCnHTOIg_nbzYggXv'};
 let sb=null,PER=[],USER=null,IS_ADMIN=false,BUSY=false;
 const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),money=n=>fa((Number(n)||0).toLocaleString('en-US')),parse=s=>parseInt(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,''),10)||0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
