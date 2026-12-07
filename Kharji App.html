@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <title>برنامه خرجی پرسنل — آداسا</title>
 <style>
 :root{--bg:#14161a;--sf:#1d2026;--cd:#23272f;--ln:#333944;--tx:#eef0f3;--mu:#9aa3af;--ac:#c8a06a;--ok:#4caf7d;--er:#e06c6c}
@@ -174,176 +174,49 @@ th{color:var(--ac);font-weight:700;background:var(--sf)}
 </main>
 
 <script>
-const CFG={api:localStorage.getItem('krj_api')||'',client:localStorage.getItem('krj_client')||''};
-let PER=[],BUSY=false,ID_TOKEN='',IS_ADMIN=false;
-const $=id=>document.getElementById(id);
-const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const money=n=>fa((parseInt(n,10)||0).toLocaleString('en-US'));
-const parse=s=>parseInt(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,''),10)||0;
-
-/* ---------- اتصال ---------- */
-async function api(action,data){
-  if(!CFG.api)throw new Error('آدرس سرور تنظیم نشده است');
-  if(!ID_TOKEN)throw new Error('ابتدا با حساب Google وارد شوید');
-  const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify(Object.assign({action,credential:ID_TOKEN},data||{}))});
-  const j=await r.json();
-  if(!j.ok)throw new Error(j.error||'خطای نامشخص سرور');
-  return j;
-}
-async function loadPer(){
-  try{const j=await api('getPersonnel');PER=j.list;
-    $('dl-per').innerHTML=PER.map(p=>`<option value="${p.code}">${p.name}</option>`).join('');
-    $('per-tbl').innerHTML='<tr><th>کد</th><th>نام</th></tr>'+
-      PER.map(p=>`<tr><td>${fa(p.code)}</td><td>${p.name}</td></tr>`).join('');
-    $('per-count').textContent='('+fa(PER.length)+' نفر)';
-  }catch(e){$('per-count').textContent='خطا در دریافت: '+e.message}
-}
-
-/* ---------- راه‌اندازی ---------- */
-function renderGoogleButton(){
-  $('google-signin').innerHTML='';
-  if(!CFG.client || !window.google || !google.accounts || !google.accounts.id)return;
-  google.accounts.id.initialize({client_id:CFG.client,callback:handleCredentialResponse});
-  google.accounts.id.renderButton($('google-signin'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',locale:'fa'});
-}
-async function handleCredentialResponse(response){
-  ID_TOKEN=response.credential||'';
-  try{
-    const j=await api('ping');
-    IS_ADMIN=!!j.admin;
-    $('p-setup').classList.remove('on');
-    $('nav').style.display='flex';
-    $('ustatus').textContent=j.email+(IS_ADMIN?' — مدیر':'');
-    document.querySelectorAll('[data-admin-only]').forEach(x=>x.style.display=IS_ADMIN?'block':'none');
-    show('p-inv');loadPer();
-  }catch(e){
-    ID_TOKEN='';
-    $('s-msg').className='msg er';$('s-msg').textContent=e.message;
-  }
-}
-$('gear').onclick=()=>{
-  $('s-api').value=CFG.api;$('s-client').value=CFG.client;
-  $('p-setup').classList.add('on');
-  document.querySelectorAll('.page').forEach(x=>{if(x.id!=='p-setup')x.classList.remove('on')});
-  navBtns.forEach(b=>b.classList.remove('on'));
-  renderGoogleButton();
-};
-$('s-save').onclick=()=>{
-  CFG.api=$('s-api').value.trim();CFG.client=$('s-client').value.trim();
-  localStorage.setItem('krj_api',CFG.api);localStorage.setItem('krj_client',CFG.client);
-  $('s-msg').className='msg ok';$('s-msg').textContent='تنظیمات ذخیره شد؛ اکنون با Google وارد شوید.';
-  renderGoogleButton();
-};
-function start(){
-  $('s-api').value=CFG.api;$('s-client').value=CFG.client;
-  $('p-setup').classList.add('on');
-  if(CFG.client){const wait=setInterval(()=>{if(window.google&&google.accounts&&google.accounts.id){clearInterval(wait);renderGoogleButton();}},250);setTimeout(()=>clearInterval(wait),10000);}
-}
-start();
-
-/* ---------- ناوبری ---------- */
-const navBtns=[...document.querySelectorAll('nav button')];
+const CFG={url:localStorage.getItem('krj_sb_url')||'',key:localStorage.getItem('krj_sb_key')||''};
+let sb=null,PER=[],USER=null,IS_ADMIN=false,BUSY=false;
+const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),money=n=>fa((Number(n)||0).toLocaleString('en-US')),parse=s=>parseInt(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,''),10)||0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(id,t,k='ok'){const e=$(id);e.className='msg '+k;e.textContent=t;}
+function init(){if(!CFG.url||!CFG.key||!window.supabase)return false;sb=window.supabase.createClient(CFG.url,CFG.key);return true;}
 function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));}
-navBtns.forEach(b=>b.onclick=()=>{navBtns.forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.p);
-  if(b.dataset.p==='p-per'){if(!PER.length)loadPer();if(IS_ADMIN)loadUsers();}});
-
-/* ---------- فرمت مبلغ ---------- */
-['i-amt','e-amt'].forEach(id=>$(id).addEventListener('input',e=>{
-  const v=parse(e.target.value);e.target.value=money(v);}));
-
-/* ---------- ثبت فاکتور ---------- */
-$('i-save').onclick=async()=>{
-  if(BUSY)return;BUSY=true;
-  const m=$('i-msg');m.className='msg';m.textContent='در حال ذخیره…';
-  const amount=parse($('i-amt').value);
-  if(!amount||!$('i-date').value){m.className='msg er';m.textContent='تاریخ و مبلغ را کامل کنید';BUSY=false;return;}
-  try{
-    await api('addInvoice',{user:CFG.user,date:$('i-date').value,supplier:$('i-sup').value.trim(),desc:$('i-desc').value.trim(),amount});
-    m.className='msg ok';m.textContent='✓ فاکتور ثبت شد در '+money(amount)+' ریال';
-    $('i-sup').value='';$('i-desc').value='';$('i-amt').value='';
-  }catch(e){m.className='msg er';m.textContent=e.message}
-  BUSY=false;
-};
-
-/* ---------- ثبت خرجی ---------- */
-$('e-code').addEventListener('input',e=>{
-  const p=PER.find(x=>x.code===e.target.value.trim());
-  $('e-perinfo').textContent=p?('نام: '+p.name):'';});
-$('e-save').onclick=async()=>{
-  if(BUSY)return;BUSY=true;
-  const m=$('e-msg');m.className='msg';m.textContent='در حال ذخیره…';
-  const code=$('e-code').value.trim(),p=PER.find(x=>x.code===code),amount=parse($('e-amt').value);
-  if(!code||!amount||!$('e-date').value){m.className='msg er';m.textContent='کد، تاریخ و مبلغ را کامل کنید';BUSY=false;return;}
-  try{
-    await api('addExpense',{user:CFG.user,date:$('e-date').value,code,pname:p?p.name:'نامشخص',desc:$('e-desc').value.trim(),amount});
-    m.className='msg ok';m.textContent='✓ خرجی ثبت شد: '+(p?p.name:code)+' — '+money(amount)+' ریال';
-    $('e-code').value='';$('e-desc').value='';$('e-amt').value='';$('e-perinfo').textContent='';
-  }catch(e){m.className='msg er';m.textContent=e.message}
-  BUSY=false;
-};
-
-/* ---------- گزارش ---------- */
-$('r-go').onclick=async()=>{
-  const m=$('r-msg');m.className='msg';m.textContent='در حال دریافت…';
-  try{
-    const type=$('r-type').value,from=$('r-from').value,to=$('r-to').value,code=$('r-code').value.trim();
-    let rows=[];
-    if(type==='inv'){rows=(await api('getInvoices',{from,to})).list;}
-    else{
-      rows=(await api('getExpenses',{from,to})).list;
-      if(code)rows=rows.filter(r=>r.code===code);
-    }
-    if(!rows.length){m.className='msg er';m.textContent='موردی در این بازه پیدا نشد';$('r-out').style.display='none';return;}
-    let total=0;
-    const isInv=type==='inv';
-    $('r-tbl').innerHTML='<tr><th>تاریخ</th>'+(isInv?'<th>فروشگاه</th>':'<th>کد</th><th>نام پرسنل</th>')+
-      '<th>شرح</th><th>کاربر</th><th>مبلغ (ریال)</th></tr>'+
-      rows.map(r=>{
-        total+=r.amount;
-        return '<tr><td>'+fa(r.date)+'</td>'+
-          (isInv?('<td>'+r.supplier+'</td>'):('<td>'+fa(r.code)+'</td><td>'+r.pname+'</td>'))+
-          '<td>'+r.desc+'</td><td>'+r.user+'</td><td>'+money(r.amount)+'</td></tr>';
-      }).join('');
-    $('r-total').textContent=money(total)+' ریال';
-    /* خلاصه به تفکیک پرسنل یا فروشگاه */
-    const g={};
-    rows.forEach(r=>{const k=isInv?(r.supplier||'نامشخص'):(r.code+' — '+r.pname);g[k]=(g[k]||0)+r.amount;});
-    $('r-per').innerHTML='<b style="color:var(--ac)">'+(isInv?'جمع به تفکیک فروشگاه:':'جمع به تفکیک پرسنل:')+'</b><br>'+
-      Object.keys(g).sort((a,b)=>g[b]-g[a]).map(k=>'<span class="pill">'+k+': '+money(g[k])+'</span>').join('');
-    m.className='msg ok';m.textContent=fa(rows.length)+' مورد پیدا شد';
-    $('r-out').style.display='block';
-  }catch(e){m.className='msg er';m.textContent=e.message}
-};
-
-
-/* ---------- مدیریت کاربران (فقط مدیر) ---------- */
-async function loadUsers(){
-  if(!IS_ADMIN)return;
-  const j=await api('listUsers');
-  $('u-tbl').innerHTML='<tr><th>ایمیل</th><th>وضعیت</th><th>عملیات</th></tr>'+
-    j.list.filter(u=>String(u.email).toLowerCase()!=='rezahdryb@gmail.com').map(u=>'<tr><td>'+u.email+'</td><td>'+u.status+'</td><td><button class="iconbtn" data-remove="'+u.email+'">حذف</button></td></tr>').join('');
-  $('u-tbl').querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{
-    if(!confirm('دسترسی این کاربر حذف شود؟'))return;
-    try{await api('removeUser',{email:b.dataset.remove});loadUsers();}
-    catch(e){alert(e.message);}
-  });
+function setup(){show('p-setup');$('nav').style.display='none';}
+async function loadPer(){
+ const {data,error}=await sb.from('personnel').select('code,name').order('code');
+ if(error){$('per-count').textContent=error.message;return;} PER=data||[];
+ $('dl-per').innerHTML=PER.map(p=>'<option value="'+esc(p.code)+'">'+esc(p.name)+'</option>').join('');
+ $('per-tbl').innerHTML='<tr><th>کد</th><th>نام</th></tr>'+PER.map(p=>'<tr><td>'+esc(fa(p.code))+'</td><td>'+esc(p.name)+'</td></tr>').join('');
+ $('per-count').textContent='('+fa(PER.length)+' نفر)';
 }
-$('u-add').onclick=async()=>{
-  const m=$('u-msg');m.className='msg';m.textContent='در حال افزودن…';
-  try{await api('addUser',{email:$('u-email').value.trim()});$('u-email').value='';m.className='msg ok';m.textContent='کاربر مجاز شد';loadUsers();}
-  catch(e){m.className='msg er';m.textContent=e.message;}
-};
-
-/* ---------- افزودن پرسنل ---------- */
-$('p-save').onclick=async()=>{
-  const m=$('p-msg');m.className='msg';m.textContent='در حال ذخیره…';
-  const code=$('p-code').value.trim(),name=$('p-name').value.trim();
-  if(!code||!name){m.className='msg er';m.textContent='کد و نام را وارد کنید';return;}
-  try{await api('addPersonnel',{code,name});m.className='msg ok';m.textContent='✓ اضافه شد';
-    $('p-code').value='';$('p-name').value='';loadPer();
-  }catch(e){m.className='msg er';m.textContent=e.message}
-};
+async function enter(){
+ const {data:{session}}=await sb.auth.getSession();if(!session){setup();return;}
+ const {data:p,error}=await sb.from('profiles').select('email,role').eq('id',session.user.id).maybeSingle();
+ if(error||!p){await sb.auth.signOut();setup();msg('s-msg','این حساب هنوز توسط مدیر مجاز نشده است.','er');return;}
+ USER=session.user;IS_ADMIN=p.role==='admin';$('p-setup').classList.remove('on');$('nav').style.display='flex';
+ $('ustatus').textContent=p.email+(IS_ADMIN?' — مدیر':'');
+ document.querySelectorAll('[data-admin-only]').forEach(x=>x.style.display=IS_ADMIN?'block':'none');show('p-inv');await loadPer();
+}
+$('google-signin').innerHTML='<button class="btn" id="google-login">ورود با حساب Google</button>';
+$('gear').onclick=()=>{setup();$('s-api').value=CFG.url;$('s-client').value=CFG.key;};
+$('s-save').onclick=()=>{CFG.url=$('s-api').value.trim();CFG.key=$('s-client').value.trim();localStorage.setItem('krj_sb_url',CFG.url);localStorage.setItem('krj_sb_key',CFG.key);if(!init()){msg('s-msg','URL و anon key را بررسی کنید.','er');return;}msg('s-msg','تنظیمات ذخیره شد. اکنون ورود با Google را بزنید.');};
+document.addEventListener('click',async e=>{if(e.target.id==='google-login'){if(!sb&&!init()){msg('s-msg','ابتدا تنظیمات Supabase را ذخیره کنید.','er');return;}const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0],queryParams:{prompt:'select_account'}}});if(error)msg('s-msg',error.message,'er');}});
+const navBtns=[...document.querySelectorAll('nav button')];
+navBtns.forEach(b=>b.onclick=async()=>{navBtns.forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.p);if(b.dataset.p==='p-per'){await loadPer();if(IS_ADMIN)await loadUsers();}});
+['i-amt','e-amt'].forEach(id=>$(id).addEventListener('input',e=>e.target.value=money(parse(e.target.value))));
+$('i-save').onclick=async()=>{if(BUSY)return;BUSY=true;const amount=parse($('i-amt').value);if(!amount||!$('i-date').value){msg('i-msg','تاریخ و مبلغ را کامل کنید','er');BUSY=false;return;}
+const {error}=await sb.from('invoices').insert({date:$('i-date').value,supplier:$('i-sup').value.trim(),description:$('i-desc').value.trim(),amount,created_by:USER.id});
+msg('i-msg',error?error.message:'فاکتور ثبت شد — '+money(amount)+' ریال',error?'er':'ok');if(!error){$('i-sup').value='';$('i-desc').value='';$('i-amt').value='';}BUSY=false;};
+$('e-code').addEventListener('input',e=>{const p=PER.find(x=>x.code===e.target.value.trim());$('e-perinfo').textContent=p?'نام: '+p.name:'';});
+$('e-save').onclick=async()=>{if(BUSY)return;BUSY=true;const code=$('e-code').value.trim(),p=PER.find(x=>x.code===code),amount=parse($('e-amt').value);if(!code||!amount||!$('e-date').value||!p){msg('e-msg','کد معتبر، تاریخ و مبلغ را وارد کنید','er');BUSY=false;return;}
+const {error}=await sb.from('expenses').insert({date:$('e-date').value,personnel_code:code,personnel_name:p.name,description:$('e-desc').value.trim(),amount,created_by:USER.id});
+msg('e-msg',error?error.message:'خرجی ثبت شد — '+p.name+' — '+money(amount)+' ریال',error?'er':'ok');if(!error){$('e-code').value='';$('e-desc').value='';$('e-amt').value='';$('e-perinfo').textContent='';}BUSY=false;};
+$('r-go').onclick=async()=>{const type=$('r-type').value,from=$('r-from').value,to=$('r-to').value,code=$('r-code').value.trim();msg('r-msg','در حال دریافت…');let q=sb.from(type==='inv'?'invoices':'expenses').select('*').order('date',{ascending:false});if(from)q=q.gte('date',from);if(to)q=q.lte('date',to);if(type==='exp'&&code)q=q.eq('personnel_code',code);const {data,error}=await q;if(error){msg('r-msg',error.message,'er');return;}const rows=data||[];if(!rows.length){msg('r-msg','موردی پیدا نشد','er');$('r-out').style.display='none';return;}let total=0;const inv=type==='inv',groups={};$('r-tbl').innerHTML='<tr><th>تاریخ</th>'+(inv?'<th>فروشگاه</th>':'<th>کد</th><th>نام پرسنل</th>')+'<th>شرح</th><th>ثبت‌کننده</th><th>مبلغ</th></tr>'+rows.map(r=>{total+=Number(r.amount);const k=inv?(r.supplier||'نامشخص'):(r.personnel_code+' — '+r.personnel_name);groups[k]=(groups[k]||0)+Number(r.amount);return '<tr><td>'+esc(fa(r.date))+'</td>'+(inv?'<td>'+esc(r.supplier)+'</td>':'<td>'+esc(fa(r.personnel_code))+'</td><td>'+esc(r.personnel_name)+'</td>')+'<td>'+esc(r.description)+'</td><td>'+esc(r.created_by)+'</td><td>'+money(r.amount)+'</td></tr>';}).join('');$('r-total').textContent=money(total)+' ریال';$('r-per').innerHTML='<b>'+(inv?'جمع به تفکیک فروشگاه:':'جمع به تفکیک پرسنل:')+'</b><br>'+Object.keys(groups).sort((a,b)=>groups[b]-groups[a]).map(k=>'<span class="pill">'+esc(k)+': '+money(groups[k])+'</span>').join('');$('r-out').style.display='block';msg('r-msg',fa(rows.length)+' مورد پیدا شد');};
+async function loadUsers(){if(!IS_ADMIN)return;const {data,error}=await sb.from('allowed_users').select('email').order('email');if(error){msg('u-msg',error.message,'er');return;}$('u-tbl').innerHTML='<tr><th>ایمیل</th><th>عملیات</th></tr>'+(data||[]).map(u=>'<tr><td>'+esc(u.email)+'</td><td><button class="iconbtn" data-remove="'+esc(u.email)+'">حذف</button></td></tr>').join('');$('u-tbl').querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{if(!confirm('دسترسی حذف شود؟'))return;const {error}=await sb.from('allowed_users').delete().eq('email',b.dataset.remove);if(error)msg('u-msg',error.message,'er');else await loadUsers();});}
+$('u-add').onclick=async()=>{if(!IS_ADMIN)return;const email=$('u-email').value.trim().toLowerCase();if(!email.includes('@')){msg('u-msg','ایمیل معتبر وارد کنید','er');return;}const {error}=await sb.from('allowed_users').upsert({email});msg('u-msg',error?error.message:'کاربر به فهرست مجاز افزوده شد.',error?'er':'ok');if(!error){$('u-email').value='';await loadUsers();}};
+$('p-save').onclick=async()=>{if(!IS_ADMIN)return;const code=$('p-code').value.trim(),name=$('p-name').value.trim();if(!code||!name){msg('p-msg','کد و نام را وارد کنید','er');return;}const {error}=await sb.from('personnel').upsert({code,name},{onConflict:'code'});msg('p-msg',error?error.message:'پرسنل ذخیره شد.',error?'er':'ok');if(!error){$('p-code').value='';$('p-name').value='';await loadPer();}};
+async function start(){$('s-api').value=CFG.url;$('s-client').value=CFG.key;if(init()){await enter();sb.auth.onAuthStateChange(()=>setTimeout(enter,0));}else setup();}
+start();
 </script>
 </body>
 </html>
