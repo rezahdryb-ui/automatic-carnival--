@@ -148,7 +148,7 @@ th{color:var(--ac);font-weight:700;background:var(--sf)}
   </div>
 
   <div class="page" id="p-per">
-    <div class="card">
+    <div class="card" data-admin-only style="display:none">
       <h2>افزودن پرسنل جدید</h2>
       <div class="row">
         <div><label>کد پرسنلی</label><input id="p-code" inputmode="numeric"></div>
@@ -322,7 +322,7 @@ async function loadUsers(){
   if(!IS_ADMIN)return;
   const j=await api('listUsers');
   $('u-tbl').innerHTML='<tr><th>ایمیل</th><th>وضعیت</th><th>عملیات</th></tr>'+
-    j.list.map(u=>'<tr><td>'+u.email+'</td><td>'+u.status+'</td><td><button class="iconbtn" data-remove="'+u.email+'">حذف</button></td></tr>').join('');
+    j.list.filter(u=>String(u.email).toLowerCase()!=='rezahdryb@gmail.com').map(u=>'<tr><td>'+u.email+'</td><td>'+u.status+'</td><td><button class="iconbtn" data-remove="'+u.email+'">حذف</button></td></tr>').join('');
   $('u-tbl').querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{
     if(!confirm('دسترسی این کاربر حذف شود؟'))return;
     try{await api('removeUser',{email:b.dataset.remove});loadUsers();}
