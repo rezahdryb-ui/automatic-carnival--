@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
 <title>برنامه خرجی پرسنل — آداسا</title>
 <style>
 :root{--bg:#14161a;--sf:#1d2026;--cd:#23272f;--ln:#333944;--tx:#eef0f3;--mu:#9aa3af;--ac:#c8a06a;--ok:#4caf7d;--er:#e06c6c}
@@ -181,7 +181,7 @@ let sb=null,PER=[],USER=null,IS_ADMIN=false,BUSY=false;
 const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),money=n=>fa((Number(n)||0).toLocaleString('en-US')),parse=s=>parseInt(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,''),10)||0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(id,t,k='ok'){const e=$(id);e.className='msg '+k;e.textContent=t;}
-function init(){if(!CFG.url||!CFG.key||!window.supabase)return false;sb=window.supabase.createClient(CFG.url,CFG.key);return true;}
+function init(){if(!CFG.url||!CFG.key)return 'آدرس پروژه یا کلید عمومی خالی است.';if(!window.supabase)return 'کتابخانه اتصال Supabase بارگذاری نشده است. صفحه را با اینترنت پایدار دوباره بارگذاری کنید.';try{sb=window.supabase.createClient(CFG.url,CFG.key);return true;}catch(e){return 'خطا در ساخت اتصال: '+e.message;}}
 function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));}
 function setup(){show('p-setup');$('nav').style.display='none';}
 async function loadPer(){
@@ -199,9 +199,9 @@ async function enter(){
  $('ustatus').textContent=p.email+(IS_ADMIN?' — مدیر':'');
  document.querySelectorAll('[data-admin-only]').forEach(x=>x.style.display=IS_ADMIN?'block':'none');show('p-inv');await loadPer();
 }
-$('email-login').onclick=async()=>{if(!sb&&!init()){msg('s-msg','اتصال پایگاه داده آماده نیست.','er');return;}const email=$('login-email').value.trim().toLowerCase();if(!/^[^\s@]+@gmail\.com$/i.test(email)){msg('s-msg','لطفاً یک آدرس معتبر Gmail وارد کنید.','er');return;}const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)msg('s-msg',error.message,'er');else msg('s-msg','لینک ورود ارسال شد. صندوق ورودی و پوشه هرزنامه را بررسی کنید.');};
+$('email-login').onclick=async()=>{if(!sb){const ok=init();if(ok!==true){msg('s-msg',ok,'er');return;}}const email=$('login-email').value.trim().toLowerCase();if(!/^[^\s@]+@gmail\.com$/i.test(email)){msg('s-msg','لطفاً یک آدرس معتبر Gmail وارد کنید.','er');return;}const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)msg('s-msg',error.message,'er');else msg('s-msg','لینک ورود ارسال شد. صندوق ورودی و پوشه هرزنامه را بررسی کنید.');};
 $('gear').onclick=()=>{setup();$('s-api').value=CFG.url;$('s-client').value=CFG.key;};
-$('s-save').onclick=()=>{CFG.url=$('s-api').value.trim();CFG.key=$('s-client').value.trim();localStorage.setItem('krj_sb_url',CFG.url);localStorage.setItem('krj_sb_key',CFG.key);if(!init()){msg('s-msg','URL و anon key را بررسی کنید.','er');return;}msg('s-msg','تنظیمات ذخیره شد. ایمیل Gmail خود را وارد کنید تا لینک ورود ارسال شود.');};
+$('s-save').onclick=()=>{CFG.url=$('s-api').value.trim();CFG.key=$('s-client').value.trim();localStorage.setItem('krj_sb_url',CFG.url);localStorage.setItem('krj_sb_key',CFG.key);const ok=init();if(ok!==true){msg('s-msg',ok,'er');return;}msg('s-msg','تنظیمات ذخیره شد. ایمیل Gmail خود را وارد کنید تا لینک ورود ارسال شود.');};
 
 const navBtns=[...document.querySelectorAll('nav button')];
 navBtns.forEach(b=>b.onclick=async()=>{navBtns.forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.p);if(b.dataset.p==='p-per'){await loadPer();if(IS_ADMIN)await loadUsers();}});
