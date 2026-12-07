@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <title>برنامه خرجی پرسنل — آداسا</title>
 <style>
 :root{--bg:#14161a;--sf:#1d2026;--cd:#23272f;--ln:#333944;--tx:#eef0f3;--mu:#9aa3af;--ac:#c8a06a;--ok:#4caf7d;--er:#e06c6c}
@@ -59,9 +60,11 @@ th{color:var(--ac);font-weight:700;background:var(--sf)}
     <h2>راه‌اندازی اولیه</h2>
     <label>آدرس Web App (از Deploy در گوگل‌شیت)</label>
     <input id="s-api" placeholder="https://script.google.com/macros/s/…/exec">
-    <label>نام شما (ثبت می‌شود تا معلوم باشد چه کسی وارد کرده)</label>
-    <input id="s-user" placeholder="مثلاً: رضا">
-    <button class="btn" id="s-save">ذخیره و اتصال</button>
+    <label>Google OAuth Client ID</label>
+    <input id="s-client" placeholder="xxxxx.apps.googleusercontent.com" autocomplete="off">
+    <button class="btn" id="s-save">ذخیره تنظیمات</button>
+    <div id="google-signin" style="margin-top:16px;display:flex;justify-content:center"></div>
+    <p class="sub">برای ادامه با حساب Google وارد شوید. فقط حساب‌هایی که مدیر مجاز کرده است دسترسی خواهند داشت.</p>
     <div class="msg" id="s-msg"></div>
     <p class="sub">این تنظیمات فقط یک بار انجام می‌شود و در همین دستگاه ذخیره می‌ماند.</p>
   </div>
@@ -155,6 +158,14 @@ th{color:var(--ac);font-weight:700;background:var(--sf)}
       <div class="msg" id="p-msg"></div>
       <p class="sub">لیست کامل پرسنل در شیت «پرسنل» گوگل‌شیت است؛ می‌توانید آنجا هم گروهی اضافه یا ویرایش کنید.</p>
     </div>
+    <div class="card" data-admin-only style="display:none">
+      <h2>مدیریت کاربران مجاز</h2>
+      <label>آدرس Gmail کاربر جدید</label>
+      <input id="u-email" type="email" placeholder="name@gmail.com">
+      <button class="btn" id="u-add">افزودن کاربر</button>
+      <div class="msg" id="u-msg"></div>
+      <div class="tblwrap"><table id="u-tbl"></table></div>
+    </div>
     <div class="card">
       <h2>لیست پرسنل <span class="status" id="per-count"></span></h2>
       <div class="tblwrap"><table id="per-tbl"></table></div>
@@ -163,8 +174,8 @@ th{color:var(--ac);font-weight:700;background:var(--sf)}
 </main>
 
 <script>
-const CFG={api:localStorage.getItem('krj_api')||'',user:localStorage.getItem('krj_user')||''};
-let PER=[],BUSY=false;
+const CFG={api:localStorage.getItem('krj_api')||'',client:localStorage.getItem('krj_client')||''};
+let PER=[],BUSY=false,ID_TOKEN='',IS_ADMIN=false;
 const $=id=>document.getElementById(id);
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const money=n=>fa((parseInt(n,10)||0).toLocaleString('en-US'));
@@ -173,8 +184,9 @@ const parse=s=>parseInt(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.i
 /* ---------- اتصال ---------- */
 async function api(action,data){
   if(!CFG.api)throw new Error('آدرس سرور تنظیم نشده است');
+  if(!ID_TOKEN)throw new Error('ابتدا با حساب Google وارد شوید');
   const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify(Object.assign({action},data||{}))});
+    body:JSON.stringify(Object.assign({action,credential:ID_TOKEN},data||{}))});
   const j=await r.json();
   if(!j.ok)throw new Error(j.error||'خطای نامشخص سرور');
   return j;
@@ -189,32 +201,52 @@ async function loadPer(){
 }
 
 /* ---------- راه‌اندازی ---------- */
-$('gear').onclick=()=>{$('s-api').value=CFG.api;$('s-user').value=CFG.user;$('p-setup').classList.add('on');
-  document.querySelectorAll('.page').forEach(x=>{if(x.id!=='p-setup')x.classList.remove('on')});
-  navBtns.forEach(b=>b.classList.remove('on'));};
-$('s-save').onclick=async()=>{
-  const a=$('s-api').value.trim(),u=$('s-user').value.trim();
-  $('s-msg').className='msg';$('s-msg').textContent='در حال تست اتصال…';
-  localStorage.setItem('krj_api',a);CFG.api=a;
+function renderGoogleButton(){
+  $('google-signin').innerHTML='';
+  if(!CFG.client || !window.google || !google.accounts || !google.accounts.id)return;
+  google.accounts.id.initialize({client_id:CFG.client,callback:handleCredentialResponse});
+  google.accounts.id.renderButton($('google-signin'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',locale:'fa'});
+}
+async function handleCredentialResponse(response){
+  ID_TOKEN=response.credential||'';
   try{
-    await api('ping');
-    localStorage.setItem('krj_user',u);CFG.user=u;
-    start();
-  }catch(e){$('s-msg').className='msg er';$('s-msg').textContent='اتصال ناموفق: '+e.message;}
+    const j=await api('ping');
+    IS_ADMIN=!!j.admin;
+    $('p-setup').classList.remove('on');
+    $('nav').style.display='flex';
+    $('ustatus').textContent=j.email+(IS_ADMIN?' — مدیر':'');
+    document.querySelectorAll('[data-admin-only]').forEach(x=>x.style.display=IS_ADMIN?'block':'none');
+    show('p-inv');loadPer();
+  }catch(e){
+    ID_TOKEN='';
+    $('s-msg').className='msg er';$('s-msg').textContent=e.message;
+  }
+}
+$('gear').onclick=()=>{
+  $('s-api').value=CFG.api;$('s-client').value=CFG.client;
+  $('p-setup').classList.add('on');
+  document.querySelectorAll('.page').forEach(x=>{if(x.id!=='p-setup')x.classList.remove('on')});
+  navBtns.forEach(b=>b.classList.remove('on'));
+  renderGoogleButton();
+};
+$('s-save').onclick=()=>{
+  CFG.api=$('s-api').value.trim();CFG.client=$('s-client').value.trim();
+  localStorage.setItem('krj_api',CFG.api);localStorage.setItem('krj_client',CFG.client);
+  $('s-msg').className='msg ok';$('s-msg').textContent='تنظیمات ذخیره شد؛ اکنون با Google وارد شوید.';
+  renderGoogleButton();
 };
 function start(){
-  $('p-setup').classList.remove('on');
-  $('nav').style.display='flex';
-  $('ustatus').textContent=CFG.user?('کاربر: '+CFG.user):'';
-  show('p-inv');loadPer();
+  $('s-api').value=CFG.api;$('s-client').value=CFG.client;
+  $('p-setup').classList.add('on');
+  if(CFG.client){const wait=setInterval(()=>{if(window.google&&google.accounts&&google.accounts.id){clearInterval(wait);renderGoogleButton();}},250);setTimeout(()=>clearInterval(wait),10000);}
 }
-if(CFG.api){$('s-api').value=CFG.api;$('s-user').value=CFG.user;start();}
+start();
 
 /* ---------- ناوبری ---------- */
 const navBtns=[...document.querySelectorAll('nav button')];
 function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));}
 navBtns.forEach(b=>b.onclick=()=>{navBtns.forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.p);
-  if(b.dataset.p==='p-per'&&!PER.length)loadPer();});
+  if(b.dataset.p==='p-per'){if(!PER.length)loadPer();if(IS_ADMIN)loadUsers();}});
 
 /* ---------- فرمت مبلغ ---------- */
 ['i-amt','e-amt'].forEach(id=>$(id).addEventListener('input',e=>{
@@ -282,6 +314,25 @@ $('r-go').onclick=async()=>{
     m.className='msg ok';m.textContent=fa(rows.length)+' مورد پیدا شد';
     $('r-out').style.display='block';
   }catch(e){m.className='msg er';m.textContent=e.message}
+};
+
+
+/* ---------- مدیریت کاربران (فقط مدیر) ---------- */
+async function loadUsers(){
+  if(!IS_ADMIN)return;
+  const j=await api('listUsers');
+  $('u-tbl').innerHTML='<tr><th>ایمیل</th><th>وضعیت</th><th>عملیات</th></tr>'+
+    j.list.map(u=>'<tr><td>'+u.email+'</td><td>'+u.status+'</td><td><button class="iconbtn" data-remove="'+u.email+'">حذف</button></td></tr>').join('');
+  $('u-tbl').querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('دسترسی این کاربر حذف شود؟'))return;
+    try{await api('removeUser',{email:b.dataset.remove});loadUsers();}
+    catch(e){alert(e.message);}
+  });
+}
+$('u-add').onclick=async()=>{
+  const m=$('u-msg');m.className='msg';m.textContent='در حال افزودن…';
+  try{await api('addUser',{email:$('u-email').value.trim()});$('u-email').value='';m.className='msg ok';m.textContent='کاربر مجاز شد';loadUsers();}
+  catch(e){m.className='msg er';m.textContent=e.message;}
 };
 
 /* ---------- افزودن پرسنل ---------- */
