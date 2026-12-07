@@ -72,6 +72,7 @@ function dispatch_(action, b, user) {
     }
     case 'removeUser': {
       const email = clean_(b.email).toLowerCase();
+      if (email === CFG.ADMIN_EMAIL) throw new Error('حذف مدیر اصلی مجاز نیست');
       const sh = sheet_(CFG.SHEETS.users);
       const values = sh.getDataRange().getValues();
       for (let i=values.length-1;i>=1;i--) {
