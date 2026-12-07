@@ -62,6 +62,15 @@ drop trigger if exists on_auth_user_created_kharji on auth.users;
 create trigger on_auth_user_created_kharji
 after insert on auth.users for each row execute procedure public.handle_new_user();
 
+-- Backfill accounts that already existed before this schema was installed.
+insert into public.profiles(id,email,role)
+select u.id, lower(u.email),
+  case when lower(u.email) = 'rezahdryb@gmail.com' then 'admin' else 'user' end
+from auth.users u
+where lower(coalesce(u.email,'')) = 'rezahdryb@gmail.com'
+   or exists(select 1 from public.allowed_users a where a.email = lower(u.email))
+on conflict (id) do nothing;
+
 create or replace function public.is_allowed()
 returns boolean language sql stable security definer set search_path = public
 as $$
