@@ -3,222 +3,421 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';"></script>
-<title>برنامه خرجی پرسنل — آداسا</title>
+<title>برنامه خرجی پرسنل</title>
 <style>
-:root{--bg:#14161a;--sf:#1d2026;--cd:#23272f;--ln:#333944;--tx:#eef0f3;--mu:#9aa3af;--ac:#c8a06a;--ok:#4caf7d;--er:#e06c6c}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.9}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;-webkit-appearance:none;appearance:none}
-input,select{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;color:var(--tx);width:100%}
-input:focus,select:focus{outline:2px solid var(--ac)}
-header{position:sticky;top:0;z-index:40;background:rgba(20,22,26,.94);border-bottom:1px solid var(--ln);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header b{font-size:1rem}
-.spacer{flex:1}
-.iconbtn{background:var(--sf);border:1px solid var(--ln);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer}
-.iconbtn:hover{border-color:var(--ac)}
-nav{display:flex;gap:6px;max-width:960px;margin:14px auto 0;padding:0 14px;flex-wrap:wrap}
-nav button{flex:1;min-width:120px;background:var(--sf);border:1px solid var(--ln);color:var(--mu);border-radius:12px;padding:10px;cursor:pointer;font-size:.9rem}
-nav button.on{background:var(--ac);border-color:var(--ac);color:#141414;font-weight:700}
-main{max-width:960px;margin:0 auto;padding:18px 14px 70px}
-.page{display:none}.page.on{display:block}
-.card{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:18px;margin-bottom:16px}
-.card h2{font-size:1.05rem;margin-bottom:12px;color:var(--ac)}
-label{display:block;font-size:.82rem;color:var(--mu);margin:12px 0 5px}
-label:first-of-type{margin-top:0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.row{grid-template-columns:1fr}}
-.btn{width:100%;margin-top:16px;background:var(--ac);border:none;color:#141414;font-weight:700;border-radius:12px;padding:12px;cursor:pointer}
-.btn:disabled{opacity:.5}
-.msg{margin-top:12px;font-size:.88rem;text-align:center;display:none}
-.msg.ok{display:block;color:var(--ok)}
-.msg.er{display:block;color:var(--er)}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
-th{color:var(--ac);font-weight:700;background:var(--sf)}
-.tblwrap{overflow-x:auto;border:1px solid var(--ln);border-radius:12px}
-.total{display:flex;justify-content:space-between;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:.95rem}
-.total b{color:var(--ac)}
-.sub{color:var(--mu);font-size:.8rem;margin-top:8px}
-.pill{display:inline-block;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:3px 12px;font-size:.78rem;color:var(--mu);margin:3px 2px}
-.status{font-size:.8rem;color:var(--mu)}
-@media print{header,nav,.noprint{display:none}body{background:#fff;color:#000}.card{border-color:#ccc;background:#fff}th,td{border-color:#ccc;color:#000}}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,sans-serif}
+body{background:#f0f2f5;color:#222}
+header{background:#1e3a5f;color:#fff;padding:14px;text-align:center}
+header .today{font-size:12px;color:#bcd2e8;margin-top:4px}
+nav{display:flex;flex-wrap:wrap;background:#16304f}
+nav button{flex:1;min-width:90px;padding:12px 4px;background:none;border:none;color:#9fb6cf;cursor:pointer;font-size:13px;font-family:inherit;border-bottom:3px solid transparent}
+nav button.active{color:#fff;border-bottom-color:#f39c12}
+.wrap{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card h2{font-size:15px;color:#1e3a5f;margin-bottom:12px;border-right:4px solid #f39c12;padding-right:8px}
+label{display:block;font-size:12px;color:#555;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #ccd5e0;border-radius:6px;font-size:14px;font-family:inherit}
+.amtbox{background:#f4f8fc;border:1px solid #d5e3f2;border-radius:6px;padding:6px;margin-top:4px;font-size:13px;color:#1e6fb8;min-height:28px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1;min-width:110px}
+.btn{padding:9px 16px;border:none;border-radius:6px;font-size:14px;font-family:inherit;cursor:pointer;margin-top:10px;color:#fff}
+.btn-p{background:#1e6fb8}.btn-o{background:#f39c12}
+.btn-d{background:#e74c3c;padding:4px 10px;font-size:12px;margin:0}
+.btn-m{background:#8e9baa;padding:7px 12px;font-size:12px;margin:0 0 0 6px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th{background:#1e3a5f;color:#fff;padding:8px 6px;white-space:nowrap}
+td{padding:7px 6px;border-bottom:1px solid #e4e9ef;text-align:center}
+.tbl-wrap{overflow-x:auto}
+.sum{background:#fff8e6;border:1px solid #f0d890;border-radius:8px;padding:10px;margin-top:12px;font-size:14px}
+.rangebox{background:#eef4fb;border:1px solid #c9dcf0;border-radius:8px;padding:10px;margin:8px 0}
+.hint{font-size:12px;color:#777;line-height:1.8;margin-top:6px}
 </style>
 </head>
 <body>
-
 <header>
-  <b>خرجی پرسنل — آداسا</b>
-  <span class="status" id="ustatus"></span>
-  <span class="spacer"></span>
-  <button class="iconbtn" id="gear">⚙ تنظیمات</button>
+<h1>📋 برنامه خرجی پرسنل</h1>
+<div class="today" id="todayBar"></div>
 </header>
-
-<div class="page on" id="p-setup" style="max-width:560px;margin:40px auto;padding:0 14px">
-  <div class="card">
-    <h2>راه‌اندازی اولیه</h2>
-    <label>آدرس پروژه Supabase (Project URL)</label>
-    <input id="s-api" placeholder="https://YOUR-PROJECT.supabase.co">
-    <label>کلید عمومی Supabase (anon / publishable key)</label>
-    <input id="s-client" placeholder="eyJhbGciOi... (کلید عمومی)" autocomplete="off">
-    <button class="btn" id="s-save">ذخیره تنظیمات</button>
-    <label>ایمیل Gmail</label>
-    <input id="login-email" type="email" placeholder="name@gmail.com" autocomplete="email" dir="ltr">
-    <button class="btn" id="email-login" style="margin-top:12px">ارسال لینک ورود به ایمیل</button>
-    <p class="sub">ایمیل خود را وارد کنید. لینک ورود برایتان ارسال می‌شود؛ فقط ایمیل‌هایی که مدیر مجاز کرده است امکان ورود دارند.</p>
-    <div class="msg" id="s-msg"></div>
-    <p class="sub">این تنظیمات فقط یک بار انجام می‌شود و در همین دستگاه ذخیره می‌ماند.</p>
-  </div>
+<div class="wrap" id="authWrap" style="max-width:560px">
+ <div class="card">
+  <h2>ورود به سامانه مشترک</h2>
+  <label>ایمیل Gmail</label><input id="authEmail" type="email" placeholder="name@gmail.com" dir="ltr" autocomplete="email">
+  <button class="btn btn-p" id="authSend" onclick="sendMagicLink()">ارسال لینک ورود به ایمیل</button>
+  <p class="hint">فقط ایمیل‌هایی که مدیر سامانه مجاز کرده است امکان ورود دارند. لینک ورود را فقط در مرورگر خودتان باز کنید.</p>
+  <div id="authMsg" class="hint"></div>
+ </div>
 </div>
-
-<nav id="nav" style="display:none">
-  <button class="on" data-p="p-inv">فاکتور خرید</button>
-  <button data-p="p-exp">خرجی پرسنل</button>
-  <button data-p="p-rep">گزارش‌ها</button>
-  <button data-p="p-per">پرسنل</button>
+<nav id="appNav" style="display:none">
+<button class="active" onclick="go('personnel',this)">👥 پرسنل</button>
+<button onclick="go('groupbuy',this)">🧾 فاکتور خرید</button>
+<button onclick="go('personal',this)">👤 خرجی شخصی</button>
+<button onclick="go('report',this)">📊 گزارشات</button>
+<button onclick="go('backup',this)">💾 پشتیبان</button>
 </nav>
-
-<main>
-  <div class="page" id="p-inv">
-    <div class="card">
-      <h2>ثبت فاکتور خرید</h2>
-      <label>تاریخ فاکتور</label>
-      <input type="date" id="i-date">
-      <label>فروشگاه / تأمین‌کننده</label>
-      <input id="i-sup" placeholder="مثلاً: مصالح فروشی …">
-      <label>شرح خرید</label>
-      <input id="i-desc">
-      <label>مبلغ (ریال)</label>
-      <input id="i-amt" inputmode="numeric" placeholder="۰">
-      <button class="btn" id="i-save">ثبت فاکتور</button>
-      <div class="msg" id="i-msg"></div>
-    </div>
-  </div>
-
-  <div class="page" id="p-exp">
-    <div class="card">
-      <h2>ثبت خرجی پرسنل</h2>
-      <label>کد پرسنلی (از ۱۹۸ تا ۷۲۰)</label>
-      <input id="e-code" inputmode="numeric" placeholder="کد را وارد یا از لیست انتخاب کنید" list="dl-per">
-      <datalist id="dl-per"></datalist>
-      <div id="e-perinfo" class="sub"></div>
-      <label>تاریخ</label>
-      <input type="date" id="e-date">
-      <label>شرح خرجی</label>
-      <input id="e-desc">
-      <label>مبلغ (ریال)</label>
-      <input id="e-amt" inputmode="numeric" placeholder="۰">
-      <button class="btn" id="e-save">ثبت خرجی</button>
-      <div class="msg" id="e-msg"></div>
-    </div>
-  </div>
-
-  <div class="page" id="p-rep">
-    <div class="card noprint">
-      <h2>گزارش‌ها</h2>
-      <div class="row">
-        <div>
-          <label>نوع گزارش</label>
-          <select id="r-type">
-            <option value="inv">فاکتورهای خرید</option>
-            <option value="exp">ریز خرجی پرسنل</option>
-          </select>
-        </div>
-        <div>
-          <label>کد پرسنلی (فقط برای خرجی — خالی = همه)</label>
-          <input id="r-code" inputmode="numeric" placeholder="همه">
-        </div>
-        <div>
-          <label>از تاریخ</label>
-          <input type="date" id="r-from">
-        </div>
-        <div>
-          <label>تا تاریخ</label>
-          <input type="date" id="r-to">
-        </div>
-      </div>
-      <button class="btn" id="r-go">نمایش گزارش</button>
-      <div class="msg" id="r-msg"></div>
-    </div>
-    <div class="card" id="r-out" style="display:none">
-      <div class="tblwrap"><table id="r-tbl"></table></div>
-      <div class="total"><span>جمع کل</span><b id="r-total">۰ ریال</b></div>
-      <div id="r-per" style="margin-top:14px"></div>
-      <button class="btn noprint" onclick="window.print()">چاپ گزارش</button>
-    </div>
-  </div>
-
-  <div class="page" id="p-per">
-    <div class="card" data-admin-only style="display:none">
-      <h2>افزودن پرسنل جدید</h2>
-      <div class="row">
-        <div><label>کد پرسنلی</label><input id="p-code" inputmode="numeric"></div>
-        <div><label>نام و نام خانوادگی</label><input id="p-name"></div>
-      </div>
-      <button class="btn" id="p-save">افزودن به لیست</button>
-      <div class="msg" id="p-msg"></div>
-      <p class="sub">لیست کامل پرسنل در شیت «پرسنل» گوگل‌شیت است؛ می‌توانید آنجا هم گروهی اضافه یا ویرایش کنید.</p>
-    </div>
-    <div class="card" data-admin-only style="display:none">
-      <h2>مدیریت کاربران مجاز</h2>
-      <label>آدرس Gmail کاربر جدید</label>
-      <input id="u-email" type="email" placeholder="name@gmail.com">
-      <button class="btn" id="u-add">افزودن کاربر</button>
-      <div class="msg" id="u-msg"></div>
-      <div class="tblwrap"><table id="u-tbl"></table></div>
-    </div>
-    <div class="card">
-      <h2>لیست پرسنل <span class="status" id="per-count"></span></h2>
-      <div class="tblwrap"><table id="per-tbl"></table></div>
-    </div>
-  </div>
-</main>
-
+<div class="wrap" id="appWrap" style="display:none">
+<section id="personnel">
+<div class="card" data-admin-only style="display:none">
+<h2>افزودن پرسنل جدید</h2>
+<div class="row"><div style="flex:0 0 130px"><label>کد پرسنلی</label><input id="pCode" inputmode="numeric"></div><div><label>نام و نام خانوادگی</label><input id="pName"></div><div style="flex:0 0 auto"><label>&nbsp;</label><button class="btn btn-p" onclick="addPerson()">افزودن</button></div></div>
+<p class="hint">اگر کد را خالی بگذارید خودکار شماره می‌خورد.</p></div>
+<div class="card" data-admin-only style="display:none"><h2>افزودن گروهی (هر خط: کد,نام)</h2><textarea id="pBulk" rows="6" placeholder="198,صابر قلندری"></textarea><button class="btn btn-p" onclick="addBulk()">افزودن همه</button></div>
+<div class="card" data-admin-only style="display:none"><h2>مدیریت کاربران مجاز</h2><label>ایمیل Gmail کاربر جدید</label><input id="allowEmail" type="email" placeholder="name@gmail.com" dir="ltr"><button class="btn btn-p" onclick="addAllowedUser()">افزودن کاربر</button><div id="allowMsg" class="hint"></div><div class="tbl-wrap"><table id="allowTbl"></table></div></div>
+<div class="card">
+<h2>افزودن پرسنل جدید</h2>
+<div class="row">
+<div style="flex:0 0 130px"><label>کد پرسنلی</label><input id="pCode" inputmode="numeric"></div>
+<div><label>نام و نام خانوادگی</label><input id="pName"></div>
+<div style="flex:0 0 auto"><label>&nbsp;</label><button class="btn btn-p" onclick="addPerson()">افزودن</button></div>
+</div>
+<p class="hint">اگر کد را خالی بگذارید خودکار شماره می‌خورد.</p>
+</div>
+<div class="card">
+<h2>افزودن گروهی (هر خط: کد,نام)</h2>
+<textarea id="pBulk" rows="6" placeholder="198,صابر قلندری"></textarea>
+<button class="btn btn-p" onclick="addBulk()">افزودن همه</button>
+</div>
+<div class="card">
+<h2>لیست پرسنل (<span id="pCount">0</span> نفر)</h2>
+<div class="row"><div><label>جستجو</label><input id="pSearch" oninput="renderPeople()"></div></div>
+<div class="tbl-wrap"><table id="pTbl"></table></div>
+</div>
+</section>
+<section id="groupbuy" style="display:none">
+<div class="card">
+<h2>ثبت فاکتور خرید</h2>
+<div class="row">
+<div><label>تاریخ (شمسی)</label><div class="row"><div><input id="gbY" inputmode="numeric"></div><div><select id="gbM"></select></div><div><input id="gbD" inputmode="numeric"></div></div></div>
+<div><label>موضوع خرید</label><div class="row"><div><select id="gbSub"></select></div><div style="flex:0 0 auto"><button class="btn btn-o" style="margin:0" onclick="addSubject('gbSub')">＋</button></div></div></div>
+</div>
+<label>مبلغ کل فاکتور (ریال)</label>
+<input id="gbAmt" inputmode="numeric" style="text-align:center;font-weight:bold" oninput="fmtAmt(this)">
+<div class="amtbox" id="gbAmtBox">&nbsp;</div>
+<button class="btn btn-p" onclick="saveGroup()">ثبت فاکتور</button>
+</div>
+<div class="card"><h2>فاکتورهای ثبت‌شده</h2><div class="tbl-wrap"><table id="gbTbl"></table></div></div>
+</section>
+<section id="personal" style="display:none">
+<div class="card">
+<h2>ثبت خرجی شخصی</h2>
+<div class="row">
+<div><label>تاریخ (شمسی)</label><div class="row"><div><input id="peY" inputmode="numeric"></div><div><select id="peM"></select></div><div><input id="peD" inputmode="numeric"></div></div></div>
+<div><label>پرسنل</label><select id="pePerson"></select></div>
+</div>
+<label>موضوع هزینه</label>
+<div class="row"><div><select id="peSub"></select></div><div style="flex:0 0 auto"><button class="btn btn-o" style="margin:0" onclick="addSubject('peSub')">＋</button></div></div>
+<label>مبلغ (ریال)</label>
+<input id="peAmt" inputmode="numeric" style="text-align:center;font-weight:bold" oninput="fmtAmt(this)">
+<div class="amtbox" id="peAmtBox">&nbsp;</div>
+<button class="btn btn-p" onclick="savePersonal()">ثبت خرجی</button>
+</div>
+<div class="card">
+<h2>خرجی‌های ثبت‌شده</h2>
+<div class="row"><div><label>فیلتر پرسنل</label><select id="peFilter" onchange="renderPersonal()"><option value="">همه</option></select></div></div>
+<div class="tbl-wrap"><table id="peTbl"></table></div>
+</div>
+</section>
+<section id="report" style="display:none">
+<div class="card">
+<h2>گزارش ۱ — فاکتورهای خرید</h2>
+<div class="rangebox">
+<div class="row">
+<div><label>از تاریخ</label><input id="rbFrom" placeholder="۱۴۰۴/۰۱/۰۱"></div>
+<div><label>تا تاریخ</label><input id="rbTo" placeholder="۱۴۰۴/۱۲/۲۹"></div>
+</div>
+<div>
+<button class="btn btn-m" onclick="setRange('rb','month')">این ماه</button>
+<button class="btn btn-m" onclick="setRange('rb','year')">سال جاری</button>
+<button class="btn btn-m" onclick="setRange('rb','all')">از ابتدا</button>
+<button class="btn btn-p" style="margin:0 0 0 6px" onclick="renderBuyReport()">نمایش</button>
+<button class="btn btn-o" onclick="exportBuyCSV()">⬇ Excel</button>
+</div>
+</div>
+<div id="rpBuy"></div>
+</div>
+<div class="card">
+<h2>گزارش ۲ — خرجی پرسنل</h2>
+<div class="rangebox">
+<div class="row">
+<div><label>پرسنل (خالی = همه پرسنل، جمع هر نفر)</label><select id="rpPerson"></select></div>
+<div><label>از تاریخ</label><input id="rpFrom" placeholder="۱۴۰۴/۰۱/۰۱"></div>
+<div><label>تا تاریخ</label><input id="rpTo" placeholder="۱۴۰۴/۱۲/۲۹"></div>
+</div>
+<div>
+<button class="btn btn-m" onclick="setRange('rp','month')">این ماه</button>
+<button class="btn btn-m" onclick="setRange('rp','year')">سال جاری</button>
+<button class="btn btn-m" onclick="setRange('rp','all')">از ابتدا</button>
+<button class="btn btn-p" style="margin:0 0 0 6px" onclick="renderPersonReport()">نمایش</button>
+<button class="btn btn-o" onclick="exportPersonCSV()">⬇ Excel</button>
+</div>
+<p class="hint">اگر پرسنل انتخاب نشود، برای همین بازه، جمع کل خرجی هر پرسنل نمایش داده می‌شود. اگر یک نفر انتخاب شود، ریز خرجی همان نفر نمایش داده می‌شود.</p>
+</div>
+<div id="rpPersonOut"></div>
+</div>
+</section>
+<section id="backup" style="display:none">
+<div class="card">
+<h2>پشتیبان‌گیری و بازیابی</h2>
+<p class="hint">اطلاعات در حافظه‌ی مرورگر همین دستگاه ذخیره می‌شود.</p>
+<button class="btn btn-p" onclick="exportBackup()">⬇ دریافت فایل پشتیبان</button>
+<label>بازیابی: محتوای فایل پشتیبان را اینجا بچسبانید</label>
+<textarea id="bkIn" rows="5"></textarea>
+<button class="btn btn-o" onclick="importBackup()">بازیابی</button>
+</div>
+<div class="card">
+<h2>بارگذاری لیست پرسنل</h2>
+<p class="hint">هر خط: کد,نام — رکوردهای فاکتور و خرجی حفظ می‌شوند.</p>
+<textarea id="seedIn" rows="6" placeholder="198,صابر قلندری"></textarea>
+<button class="btn btn-o" onclick="seedPeople()">بارگذاری</button>
+</div>
+</section>
+</div>
 <script>
-const CFG={url:localStorage.getItem('krj_sb_url')||'https://egedatxfvsdhrztfoana.supabase.co',key:localStorage.getItem('krj_sb_key')||'sb_publishable_T1fK_SjkuTC9qIsCnHTOIg_nbzYggXv'};
-let sb=null,PER=[],USER=null,IS_ADMIN=false,BUSY=false;
-const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),money=n=>fa((Number(n)||0).toLocaleString('en-US')),parse=s=>parseInt(String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g,''),10)||0;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function msg(id,t,k='ok'){const e=$(id);e.className='msg '+k;e.textContent=t;}
-function init(){if(!CFG.url||!CFG.key)return 'آدرس پروژه یا کلید عمومی خالی است.';if(!window.supabase)return 'کتابخانه اتصال Supabase بارگذاری نشده است. صفحه را با اینترنت پایدار دوباره بارگذاری کنید.';try{sb=window.supabase.createClient(CFG.url,CFG.key);return true;}catch(e){return 'خطا در ساخت اتصال: '+e.message;}}
-function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id===id));}
-function setup(){show('p-setup');$('nav').style.display='none';}
-async function loadPer(){
- const {data,error}=await sb.from('personnel').select('code,name').order('code');
- if(error){$('per-count').textContent=error.message;return;} PER=data||[];
- $('dl-per').innerHTML=PER.map(p=>'<option value="'+esc(p.code)+'">'+esc(p.name)+'</option>').join('');
- $('per-tbl').innerHTML='<tr><th>کد</th><th>نام</th></tr>'+PER.map(p=>'<tr><td>'+esc(fa(p.code))+'</td><td>'+esc(p.name)+'</td></tr>').join('');
- $('per-count').textContent='('+fa(PER.length)+' نفر)';
-}
-async function enter(){
- const {data:{session}}=await sb.auth.getSession();if(!session){setup();return;}
- const {data:p,error}=await sb.from('profiles').select('email,role').eq('id',session.user.id).maybeSingle();
- if(error||!p){await sb.auth.signOut();setup();msg('s-msg','این حساب هنوز توسط مدیر مجاز نشده است.','er');return;}
- USER=session.user;IS_ADMIN=p.role==='admin';$('p-setup').classList.remove('on');$('nav').style.display='flex';
- $('ustatus').textContent=p.email+(IS_ADMIN?' — مدیر':'');
- document.querySelectorAll('[data-admin-only]').forEach(x=>x.style.display=IS_ADMIN?'block':'none');show('p-inv');await loadPer();
-}
-$('email-login').onclick=async()=>{if(!sb){const ok=init();if(ok!==true){msg('s-msg',ok,'er');return;}}const email=$('login-email').value.trim().toLowerCase();if(!/^[^\s@]+@gmail\.com$/i.test(email)){msg('s-msg','لطفاً یک آدرس معتبر Gmail وارد کنید.','er');return;}const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)msg('s-msg',error.message,'er');else msg('s-msg','لینک ورود ارسال شد. صندوق ورودی و پوشه هرزنامه را بررسی کنید.');};
-$('gear').onclick=()=>{setup();$('s-api').value=CFG.url;$('s-client').value=CFG.key;};
-$('s-save').onclick=()=>{CFG.url=$('s-api').value.trim();CFG.key=$('s-client').value.trim();localStorage.setItem('krj_sb_url',CFG.url);localStorage.setItem('krj_sb_key',CFG.key);const ok=init();if(ok!==true){msg('s-msg',ok,'er');return;}msg('s-msg','تنظیمات ذخیره شد. ایمیل Gmail خود را وارد کنید تا لینک ورود ارسال شود.');};
+function dv(a,b){return~~(a/b)}
+function md(a,b){return a-~~(a/b)*b}
+function jalCal(jy){
+var br=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+var gy=jy+621,lj=-14,jp=br[0],jm,jump=0,n,i;
+for(i=1;i<br.length;i++){jm=br[i];jump=jm-jp;if(jy<jm)break;lj=lj+dv(jump,33)*8+dv(md(jump,33),4);jp=jm}
+n=jy-jp;lj=lj+dv(n,33)*8+dv(md(n,33)+3,4);
+if(md(jump,33)===4&&jump-n===4)lj++;
+var lg=dv(gy,4)-dv((dv(gy,100)+1)*3,4)-150;
+var march=20+lj-lg;
+if(jump-n<6)n=n-jump+dv(jump+4,33)*33;
+var leap=md(md(n+1,33)-1,4);if(leap===-1)leap=4;
+return{leap:leap,gy:gy,march:march}}
+function g2d(gy,gm,gd){var d=dv((gy+dv(gm-8,6)+100100)*1461,4)+dv(153*md(gm+9,12)+2,5)+gd-34840408;return d-dv(dv(gy+100100+dv(gm-8,6),100)*3,4)+752}
+function d2g(jdn){var j=4*jdn+139361631;j=j+dv(dv(4*jdn+183187720,146097)*3,4)*4-3908;var i=dv(md(j,1461),4)*5+308;var gd=dv(md(i,153),5)+1,gm=md(dv(i,153),12)+1;return{gy:dv(j,1461)-100100+dv(8-gm,6),gm:gm,gd:gd}}
+function d2j(jdn){var gy=d2g(jdn).gy,jy=gy-621,r=jalCal(jy),k=jdn-g2d(gy,3,r.march);if(k>=0){if(k<=185)return{jy:jy,jm:1+dv(k,31),jd:md(k,31)+1};k-=186}else{jy--;k+=179;if(r.leap===1)k++}return{jy:jy,jm:7+dv(k,30),jd:md(k,30)+1}}
+function toJ(gy,gm,gd){return d2j(g2d(gy,gm,gd))}
+function todayJ(){var n=new Date();return toJ(n.getFullYear(),n.getMonth()+1,n.getDate())}
+function isJLeap(jy){return jalCal(jy).leap===0}
+var MONTHS=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+var faD="۰۱۲۳۴۵۶۷۸۹";
+function fa(n){return String(n).replace(/\d/g,function(d){return faD[+d]})}
+function en(s){return String(s).replace(/[۰-۹]/g,function(d){return faD.indexOf(d)})}
+function money(n){return fa(Number(n||0).toLocaleString("en-US"))+" ریال"}
+function pad(x){return String(x).length<2?"0"+x:String(x)}
+function dstr(r){return fa(r.y)+"/"+fa(pad(r.m))+"/"+fa(pad(r.d))}
+function dnum(r){return r.y*10000+r.m*100+r.d}
+function get(k,d){try{var v=localStorage.getItem("hp_"+k);return v?JSON.parse(v):d}catch(e){return d}}
+function set(k,v){try{localStorage.setItem("hp_"+k,JSON.stringify(v))}catch(e){}}
+function fmtAmt(input){var v=en(input.value).replace(/[^\d]/g,"");input.dataset.raw=v;input.value=v?fa(Number(v).toLocaleString("en-US")):"";var box=document.getElementById(input.id+"Box");if(box)box.innerHTML=v?("مبلغ واردشده: <b>"+money(+v)+"</b>"):"&nbsp;"}
+function amtVal(id){return +(document.getElementById(id).dataset.raw||0)}
+function setAmt(id,v){var el=document.getElementById(id);el.dataset.raw=v?String(v):"";fmtAmt(el)}
+var people=get("people",[]);
+var groupBills=get("groupBills",[]);
+var personalExp=get("personalExp",[]);
+var subjects=get("subjects",null);
+if(!subjects||!subjects.length)subjects=["نان","مرغ","گوشت","برنج","شارژ","مساعده","پول نقد","سایر"];
+function saveAll(){}
+function nextCode(){var mx=0;people.forEach(function(p){var c=parseInt(p.code);if(!isNaN(c)&&c>mx)mx=c});return String(mx+1)}
+var tj=todayJ();
+document.getElementById("todayBar").textContent="امروز: "+dstr(tj);
+function fillMonths(sel){sel.innerHTML="";for(var i=1;i<=12;i++){var o=document.createElement("option");o.value=i;o.textContent=MONTHS[i-1];sel.appendChild(o)}}
+function setToday(){document.getElementById("gbY").value=tj.jy;document.getElementById("gbM").value=tj.jm;document.getElementById("gbD").value=tj.jd;document.getElementById("peY").value=tj.jy;document.getElementById("peM").value=tj.jm;document.getElementById("peD").value=tj.jd}
+function checkDate(y,m,d){if(!y||y<1300||y>1500)return null;if(!m||m<1||m>12)return null;if(!d||d<1||d>31)return null;if(m>6&&d>30)return null;if(m===12&&d===30&&!isJLeap(y))return null;return{y:y,m:m,d:d}}
+function readDate(p){return checkDate(+en(document.getElementById(p+"Y").value),+en(document.getElementById(p+"M").value),+en(document.getElementById(p+"D").value))}
+function parseStr(s){s=en((s||"").trim()).replace(/[-.]/g,"/");var p=s.split("/");if(p.length!==3)return null;return checkDate(+p[0],+p[1],+p[2])}
+function readRange(pf){var f=parseStr(document.getElementById(pf+"From").value),t=parseStr(document.getElementById(pf+"To").value);if(document.getElementById(pf+"From").value.trim()&&!f){alert("تاریخ «از» نامعتبر است");return null}if(document.getElementById(pf+"To").value.trim()&&!t){alert("تاریخ «تا» نامعتبر است");return null}if(f&&t&&dnum(f)>dnum(t)){alert("تاریخ «از» بعد از «تا» است");return null}return{from:f,to:t}}
+function inRange(d,rg){if(rg.from&&dnum(d)<dnum(rg.from))return false;if(rg.to&&dnum(d)>dnum(rg.to))return false;return true}
+function setRange(pf,mode){var f=document.getElementById(pf+"From"),t=document.getElementById(pf+"To");if(mode==="month")f.value=fa(tj.jy)+"/"+fa(pad(tj.jm))+"/۰۱";if(mode==="year")f.value=fa(tj.jy)+"/۰۱/۰۱";if(mode==="all")f.value="";t.value=dstr(tj)}
+function go(id,btn){var s=document.querySelectorAll("section");for(var i=0;i<s.length;i++)s[i].style.display="none";document.getElementById(id).style.display="block";var b=document.querySelectorAll("nav button");for(var i=0;i<b.length;i++)b[i].classList.remove("active");btn.classList.add("active");refreshSelects();if(id==="groupbuy")renderGroup();if(id==="personal")renderPersonal();if(id==="report"){renderBuyReport();renderPersonReport()}}
+function personOptions(){var h="";people.slice().sort(function(a,b){return(parseInt(a.code)||0)-(parseInt(b.code)||0)}).forEach(function(p){h+='<option value="'+p.id+'">'+p.code+" - "+p.name+"</option>"});return h}
+function refreshSelects(){
+var sel=document.getElementById("pePerson");
+if(sel){var c1=sel.value;sel.innerHTML='<option value="">— انتخاب پرسنل —</option>'+personOptions();if(c1)sel.value=c1}
+var rp=document.getElementById("rpPerson");
+if(rp){var c2=rp.value;rp.innerHTML='<option value="">همه پرسنل (جمع هر نفر)</option>'+personOptions();if(c2)rp.value=c2}
+var f=document.getElementById("peFilter");
+if(f){var fc=f.value;f.innerHTML='<option value="">همه</option>'+personOptions();if(fc)f.value=fc}
+fillSub("gbSub");fillSub("peSub")}
+function fillSub(id){var sel=document.getElementById(id);if(!sel)return;var cur=sel.value;sel.innerHTML='<option value="">— انتخاب موضوع —</option>';subjects.forEach(function(s){var o=document.createElement("option");o.value=s;o.textContent=s;sel.appendChild(o)});if(cur)sel.value=cur}
+function addPerson(){var c=document.getElementById("pCode"),e=document.getElementById("pName"),n=e.value.trim(),code=en(c.value.trim());if(!n){alert("نام را وارد کنید");return}if(code&&people.some(function(p){return p.code===code})){alert("این کد قبلاً استفاده شده");return}if(!code)code=nextCode();people.push({id:"p"+Date.now(),code:code,name:n});e.value="";c.value="";saveAll();renderPeople();refreshSelects()}
+function addBulk(){var e=document.getElementById("pBulk"),lines=e.value.split(/\r?\n/),c=0,msg="";lines.forEach(function(l){l=l.trim();if(!l)return;var code="",name=l,parts=l.split(",");if(parts.length>=2){code=en(parts[0].trim());name=parts.slice(1).join(",").trim()}else{var sp=l.split(/\s+/);if(/^[0-9]+$/.test(en(sp[0]))){code=en(sp[0]);name=sp.slice(1).join(" ")}}if(!name)return;if(code&&people.some(function(p){return p.code===code})){msg+="رد شد (تکراری): "+code+"\n";return}if(!code)code=nextCode();people.push({id:"p"+Date.now()+Math.floor(Math.random()*999),code:code,name:name});c++});if(!c){alert("موردی پیدا نشد");return}e.value="";saveAll();renderPeople();refreshSelects();alert(fa(c)+" نفر اضافه شد"+(msg?"\n"+msg:""))}
+function delPerson(id){var p=personById(id);if(!p)return;if(!confirm("حذف «"+p.code+" - "+p.name+"»؟"))return;people=people.filter(function(x){return x.id!==id});personalExp=personalExp.filter(function(x){return String(x.pid)!==id});saveAll();renderPeople();refreshSelects()}
+function personById(id){var r=null;people.forEach(function(p){if(String(p.id)===String(id))r=p});return r}
+function renderPeople(){document.getElementById("pCount").textContent=fa(people.length);var q=en(document.getElementById("pSearch").value.trim());var list=people.slice().sort(function(a,b){return(parseInt(a.code)||0)-(parseInt(b.code)||0)});if(q)list=list.filter(function(p){return p.name.indexOf(q)>=0||p.code.indexOf(q)>=0});var h="<tr><th>#</th><th>کد</th><th>نام</th><th>حذف</th></tr>";if(!list.length)h+='<tr><td colspan="4">پرسنلی ثبت نشده است</td></tr>';list.forEach(function(p,i){h+="<tr><td>"+fa(i+1)+"</td><td>"+p.code+"</td><td>"+p.name+'</td><td><button class="btn btn-d" onclick="delPerson(\''+p.id+'\')">حذف</button></td></tr>'});document.getElementById("pTbl").innerHTML=h}
+function addSubject(t){var s=prompt("نام موضوع جدید:");if(!s)return;s=s.trim();if(!s)return;if(subjects.indexOf(s)<0){subjects.push(s);saveAll()}refreshSelects();document.getElementById(t).value=s}
+function saveGroup(){var d=readDate("gb"),sub=document.getElementById("gbSub").value,a=amtVal("gbAmt");if(!d){alert("تاریخ نامعتبر است");return}if(!sub){alert("موضوع را انتخاب کنید");return}if(!a){alert("مبلغ را وارد کنید");return}groupBills.push({id:Date.now(),date:d,sub:sub,amt:a});setAmt("gbAmt",0);saveAll();renderGroup();alert("فاکتور ثبت شد")}
+function delGroup(id){if(!confirm("حذف شود؟"))return;groupBills=groupBills.filter(function(x){return x.id!==id});saveAll();renderGroup()}
+function renderGroup(){var h="<tr><th>#</th><th>تاریخ</th><th>موضوع</th><th>مبلغ (ریال)</th><th>حذف</th></tr>";if(!groupBills.length)h+='<tr><td colspan="5">فاکتوری ثبت نشده است</td></tr>';groupBills.slice().sort(function(a,b){return dnum(b.date)-dnum(a.date)}).forEach(function(g,i){h+="<tr><td>"+fa(i+1)+"</td><td>"+dstr(g.date)+"</td><td>"+g.sub+"</td><td>"+fa(g.amt.toLocaleString("en-US"))+'</td><td><button class="btn btn-d" onclick="delGroup('+g.id+')">حذف</button></td></tr>'});document.getElementById("gbTbl").innerHTML=h}
+function savePersonal(){var d=readDate("pe"),pid=document.getElementById("pePerson").value,sub=document.getElementById("peSub").value,a=amtVal("peAmt");if(!d){alert("تاریخ نامعتبر است");return}if(!pid){alert("پرسنل را انتخاب کنید");return}if(!sub){alert("موضوع را انتخاب کنید");return}if(!a){alert("مبلغ را وارد کنید");return}personalExp.push({id:Date.now(),date:d,pid:pid,sub:sub,amt:a});setAmt("peAmt",0);saveAll();renderPersonal();alert("خرجی ثبت شد")}
+function delPersonal(id){if(!confirm("حذف شود؟"))return;personalExp=personalExp.filter(function(x){return x.id!==id});saveAll();renderPersonal()}
+function renderPersonal(){var f=document.getElementById("peFilter").value;var list=personalExp.slice().sort(function(a,b){return dnum(b.date)-dnum(a.date)});if(f)list=list.filter(function(x){return String(x.pid)===String(f)});var h="<tr><th>#</th><th>تاریخ</th><th>کد</th><th>نام</th><th>موضوع</th><th>مبلغ (ریال)</th><th>حذف</th></tr>";if(!list.length)h+='<tr><td colspan="7">خرجی ثبت نشده است</td></tr>';var total=0;list.forEach(function(r,i){var p=personById(r.pid);total+=r.amt;h+="<tr><td>"+fa(i+1)+"</td><td>"+dstr(r.date)+"</td><td>"+(p?p.code:"—")+"</td><td>"+(p?p.name:"—")+"</td><td>"+r.sub+"</td><td>"+fa(r.amt.toLocaleString("en-US"))+'</td><td><button class="btn btn-d" onclick="delPersonal('+r.id+')">حذف</button></td></tr>'});if(list.length)h+='<tr><td colspan="5"><b>جمع کل</b></td><td colspan="2"><b>'+fa(total.toLocaleString("en-US"))+" ریال</b></td></tr>";document.getElementById("peTbl").innerHTML=h}
+var lastBuy=[],lastPerson=null;
+function renderBuyReport(){var rg=readRange("rb");if(!rg)return;var list=groupBills.filter(function(g){return inRange(g.date,rg)}).sort(function(a,b){return dnum(a.date)-dnum(b.date)});lastBuy=list;var h="<table><tr><th>#</th><th>تاریخ</th><th>موضوع</th><th>مبلغ (ریال)</th></tr>";if(!list.length)h+='<tr><td colspan="4">در این دوره فاکتوری ثبت نشده</td></tr>';var total=0;list.forEach(function(g,i){total+=g.amt;h+="<tr><td>"+fa(i+1)+"</td><td>"+dstr(g.date)+"</td><td>"+g.sub+"</td><td>"+fa(g.amt.toLocaleString("en-US"))+"</td></tr>"});h+="</table>";if(list.length)h+='<div class="sum">مبلغ کل دوره: <b>'+fa(total.toLocaleString("en-US"))+" ریال</b></div>";document.getElementById("rpBuy").innerHTML=h}
+function renderPersonReport(){
+var rg=readRange("rp");if(!rg)return;
+var pid=document.getElementById("rpPerson").value;
+if(!pid){
+var map={};
+personalExp.forEach(function(r){if(!inRange(r.date,rg))return;var k=String(r.pid);if(!map[k])map[k]={count:0,total:0};map[k].count++;map[k].total+=r.amt});
+var rows=Object.keys(map).map(function(k){var p=personById(k);return{pid:k,code:p?p.code:"—",name:p?p.name:"(حذف شده)",count:map[k].count,total:map[k].total}}).sort(function(a,b){return(parseInt(a.code)||999999)-(parseInt(b.code)||999999)});
+lastPerson={mode:"all",rows:rows};
+var h='<p style="font-weight:bold;margin-top:10px">جمع خرجی هر پرسنل در دوره ('+fa(rows.length)+' نفر)</p>';
+h+="<table><tr><th>#</th><th>کد پرسنلی</th><th>نام</th><th>تعداد</th><th>جمع مبلغ (ریال)</th></tr>";
+if(!rows.length)h+='<tr><td colspan="5">در این دوره خرجی ثبت نشده</td></tr>';
+var tot=0,cnt=0;
+rows.forEach(function(r,i){tot+=r.total;cnt+=r.count;h+="<tr><td>"+fa(i+1)+"</td><td>"+r.code+"</td><td>"+r.name+"</td><td>"+fa(r.count)+"</td><td>"+fa(r.total.toLocaleString("en-US"))+"</td></tr>"});
+h+="</table>";
+if(rows.length)h+='<div class="sum">جمع کل همه پرسنل: <b>'+fa(tot.toLocaleString("en-US"))+' ریال</b> — تعداد رکورد: <b>'+fa(cnt)+'</b></div>';
+document.getElementById("rpPersonOut").innerHTML=h;return}
+var list=personalExp.filter(function(r){return String(r.pid)===String(pid)&&inRange(r.date,rg)}).sort(function(a,b){return dnum(a.date)-dnum(b.date)});
+lastPerson={mode:"one",pid:pid,list:list};
+var p=personById(pid);
+var h2='<p style="font-weight:bold;margin-top:10px">پرسنل: '+(p?p.code+" - "+p.name:"—")+"</p>";
+h2+="<table><tr><th>#</th><th>تاریخ</th><th>کد</th><th>نام</th><th>موضوع</th><th>مبلغ (ریال)</th></tr>";
+if(!list.length)h2+='<tr><td colspan="6">در این دوره خرجی ثبت نشده</td></tr>';
+var total=0;
+list.forEach(function(r,i){total+=r.amt;h2+="<tr><td>"+fa(i+1)+"</td><td>"+dstr(r.date)+"</td><td>"+(p?p.code:"—")+"</td><td>"+(p?p.name:"—")+"</td><td>"+r.sub+"</td><td>"+fa(r.amt.toLocaleString("en-US"))+"</td></tr>"});
+h2+="</table>";
+if(list.length)h2+='<div class="sum">جمع کل دوره: <b>'+fa(total.toLocaleString("en-US"))+" ریال</b></div>";
+document.getElementById("rpPersonOut").innerHTML=h2}
+function csvDownload(name,rows){var csv=rows.map(function(r){return r.map(function(c){return'"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}));a.download=name;a.click()}
+function exportBuyCSV(){if(!lastBuy.length){alert("ابتدا گزارش را نمایش دهید");return}var rows=[["ردیف","تاریخ","موضوع","مبلغ (ریال)"]],total=0;lastBuy.forEach(function(g,i){total+=g.amt;rows.push([i+1,dstr(g.date),g.sub,g.amt])});rows.push(["","","جمع کل",total]);csvDownload("faktor-kharid.csv",rows)}
+function exportPersonCSV(){
+if(!lastPerson){alert("ابتدا گزارش را نمایش دهید");return}
+if(lastPerson.mode==="all"){if(!lastPerson.rows.length){alert("موردی برای خروجی نیست");return}var rows=[["ردیف","کد پرسنلی","نام","تعداد","جمع مبلغ (ریال)"]],tot=0;lastPerson.rows.forEach(function(r,i){tot+=r.total;rows.push([i+1,r.code,r.name,r.count,r.total])});rows.push(["","","","جمع کل",tot]);csvDownload("hazine-jam-personel.csv",rows);return}
+if(!lastPerson.list.length){alert("موردی برای خروجی نیست");return}
+var p=personById(lastPerson.pid),rows2=[["ردیف","تاریخ","کد پرسنلی","نام","موضوع","مبلغ (ریال)"]],t2=0;lastPerson.list.forEach(function(r,i){t2+=r.amt;rows2.push([i+1,dstr(r.date),p?p.code:"",p?p.name:"",r.sub,r.amt])});rows2.push(["","","","","جمع کل",t2]);csvDownload("hazine-personel.csv",rows2)}
+function exportBackup(){var data={v:6,people:people,groupBills:groupBills,personalExp:personalExp,subjects:subjects};var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="hazine-backup-"+tj.jy+"-"+pad(tj.jm)+"-"+pad(tj.jd)+".json";a.click()}
+function importBackup(){try{var d=JSON.parse(document.getElementById("bkIn").value);if(!d||!d.people)throw 0;people=d.people||[];groupBills=d.groupBills||[];personalExp=d.personalExp||[];subjects=d.subjects||[];saveAll();renderPeople();refreshSelects();setToday();alert("اطلاعات بازیابی شد")}catch(e){alert("محتوای پشتیبان معتبر نیست")}}
+function seedPeople(){var e=document.getElementById("seedIn"),lines=e.value.split(/\r?\n/),c=0;lines.forEach(function(l){l=l.trim();if(!l)return;var code="",name=l,parts=l.split(",");if(parts.length>=2){code=en(parts[0].trim());name=parts.slice(1).join(",").trim()}if(!name)return;if(code&&people.some(function(p){return p.code===code}))return;if(!code)code=nextCode();people.push({id:"p"+Date.now()+Math.floor(Math.random()*999),code:code,name:name});c++});if(!c){alert("موردی اضافه نشد");return}e.value="";saveAll();renderPeople();refreshSelects();alert(fa(c)+" نفر بارگذاری شد")}
+fillMonths(document.getElementById("gbM"));
+fillMonths(document.getElementById("peM"));
+setToday();
+renderPeople();
+refreshSelects();
 
-const navBtns=[...document.querySelectorAll('nav button')];
-navBtns.forEach(b=>b.onclick=async()=>{navBtns.forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b.dataset.p);if(b.dataset.p==='p-per'){await loadPer();if(IS_ADMIN)await loadUsers();}});
-['i-amt','e-amt'].forEach(id=>$(id).addEventListener('input',e=>e.target.value=money(parse(e.target.value))));
-$('i-save').onclick=async()=>{if(BUSY)return;BUSY=true;const amount=parse($('i-amt').value);if(!amount||!$('i-date').value){msg('i-msg','تاریخ و مبلغ را کامل کنید','er');BUSY=false;return;}
-const {error}=await sb.from('invoices').insert({date:$('i-date').value,supplier:$('i-sup').value.trim(),description:$('i-desc').value.trim(),amount,created_by:USER.id});
-msg('i-msg',error?error.message:'فاکتور ثبت شد — '+money(amount)+' ریال',error?'er':'ok');if(!error){$('i-sup').value='';$('i-desc').value='';$('i-amt').value='';}BUSY=false;};
-$('e-code').addEventListener('input',e=>{const p=PER.find(x=>x.code===e.target.value.trim());$('e-perinfo').textContent=p?'نام: '+p.name:'';});
-$('e-save').onclick=async()=>{if(BUSY)return;BUSY=true;const code=$('e-code').value.trim(),p=PER.find(x=>x.code===code),amount=parse($('e-amt').value);if(!code||!amount||!$('e-date').value||!p){msg('e-msg','کد معتبر، تاریخ و مبلغ را وارد کنید','er');BUSY=false;return;}
-const {error}=await sb.from('expenses').insert({date:$('e-date').value,personnel_code:code,personnel_name:p.name,description:$('e-desc').value.trim(),amount,created_by:USER.id});
-msg('e-msg',error?error.message:'خرجی ثبت شد — '+p.name+' — '+money(amount)+' ریال',error?'er':'ok');if(!error){$('e-code').value='';$('e-desc').value='';$('e-amt').value='';$('e-perinfo').textContent='';}BUSY=false;};
-$('r-go').onclick=async()=>{const type=$('r-type').value,from=$('r-from').value,to=$('r-to').value,code=$('r-code').value.trim();msg('r-msg','در حال دریافت…');let q=sb.from(type==='inv'?'invoices':'expenses').select('*').order('date',{ascending:false});if(from)q=q.gte('date',from);if(to)q=q.lte('date',to);if(type==='exp'&&code)q=q.eq('personnel_code',code);const {data,error}=await q;if(error){msg('r-msg',error.message,'er');return;}const rows=data||[];if(!rows.length){msg('r-msg','موردی پیدا نشد','er');$('r-out').style.display='none';return;}let total=0;const inv=type==='inv',groups={};$('r-tbl').innerHTML='<tr><th>تاریخ</th>'+(inv?'<th>فروشگاه</th>':'<th>کد</th><th>نام پرسنل</th>')+'<th>شرح</th><th>ثبت‌کننده</th><th>مبلغ</th></tr>'+rows.map(r=>{total+=Number(r.amount);const k=inv?(r.supplier||'نامشخص'):(r.personnel_code+' — '+r.personnel_name);groups[k]=(groups[k]||0)+Number(r.amount);return '<tr><td>'+esc(fa(r.date))+'</td>'+(inv?'<td>'+esc(r.supplier)+'</td>':'<td>'+esc(fa(r.personnel_code))+'</td><td>'+esc(r.personnel_name)+'</td>')+'<td>'+esc(r.description)+'</td><td>'+esc(r.created_by)+'</td><td>'+money(r.amount)+'</td></tr>';}).join('');$('r-total').textContent=money(total)+' ریال';$('r-per').innerHTML='<b>'+(inv?'جمع به تفکیک فروشگاه:':'جمع به تفکیک پرسنل:')+'</b><br>'+Object.keys(groups).sort((a,b)=>groups[b]-groups[a]).map(k=>'<span class="pill">'+esc(k)+': '+money(groups[k])+'</span>').join('');$('r-out').style.display='block';msg('r-msg',fa(rows.length)+' مورد پیدا شد');};
-async function loadUsers(){if(!IS_ADMIN)return;const {data,error}=await sb.from('allowed_users').select('email').order('email');if(error){msg('u-msg',error.message,'er');return;}$('u-tbl').innerHTML='<tr><th>ایمیل</th><th>عملیات</th></tr>'+(data||[]).map(u=>'<tr><td>'+esc(u.email)+'</td><td><button class="iconbtn" data-remove="'+esc(u.email)+'">حذف</button></td></tr>').join('');$('u-tbl').querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{if(!confirm('دسترسی حذف شود؟'))return;const {error}=await sb.from('allowed_users').delete().eq('email',b.dataset.remove);if(error)msg('u-msg',error.message,'er');else await loadUsers();});}
-$('u-add').onclick=async()=>{if(!IS_ADMIN)return;const email=$('u-email').value.trim().toLowerCase();if(!email.includes('@')){msg('u-msg','ایمیل معتبر وارد کنید','er');return;}const {error}=await sb.from('allowed_users').upsert({email});msg('u-msg',error?error.message:'کاربر به فهرست مجاز افزوده شد.',error?'er':'ok');if(!error){$('u-email').value='';await loadUsers();}};
-$('p-save').onclick=async()=>{if(!IS_ADMIN)return;const code=$('p-code').value.trim(),name=$('p-name').value.trim();if(!code||!name){msg('p-msg','کد و نام را وارد کنید','er');return;}const {error}=await sb.from('personnel').upsert({code,name},{onConflict:'code'});msg('p-msg',error?error.message:'پرسنل ذخیره شد.',error?'er':'ok');if(!error){$('p-code').value='';$('p-name').value='';await loadPer();}};
-async function start(){$('s-api').value=CFG.url;$('s-client').value=CFG.key;if(init()){await enter();sb.auth.onAuthStateChange(()=>setTimeout(enter,0));}else setup();}
-start();
+/* Cloud edition: original Hazine Web App interface, Supabase-backed shared data */
+const CLOUD_URL='https://egedatxfvsdhrztfoana.supabase.co';
+const CLOUD_KEY='sb_publishable_T1fK_SjkuTC9qIsCnHTOIg_nbzYggXv';
+let cloud=null, cloudUser=null, cloudProfile=null, IS_ADMIN=false, cloudBusy=false;
+function cloudMessage(t,ok){const e=document.getElementById('authMsg');if(e){e.textContent=t;e.style.color=ok?'#16834c':'#b42318';}}
+function cloudInit(){if(!window.supabase)throw new Error('کتابخانه اتصال بارگذاری نشده؛ صفحه را دوباره بارگذاری کنید.');cloud=window.supabase.createClient(CLOUD_URL,CLOUD_KEY);}
+async function sendMagicLink(){
+ const email=document.getElementById('authEmail').value.trim().toLowerCase();
+ if(!/^[^\s@]+@gmail\.com$/.test(email)){cloudMessage('لطفاً یک آدرس Gmail معتبر وارد کنید.',false);return;}
+ const btn=document.getElementById('authSend');btn.disabled=true;
+ try{if(!cloud)cloudInit();const {error}=await cloud.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)throw error;cloudMessage('لینک ورود ارسال شد. ایمیل را باز کنید و لینک را در همین مرورگر باز کنید.',true);}
+ catch(e){cloudMessage('ارسال لینک ناموفق بود: '+e.message,false);}finally{btn.disabled=false;}
+}
+function showAuth(){document.getElementById('authWrap').style.display='block';document.getElementById('appNav').style.display='none';document.getElementById('appWrap').style.display='none';}
+function showApp(){document.getElementById('authWrap').style.display='none';document.getElementById('appNav').style.display='flex';document.getElementById('appWrap').style.display='block';}
+async function cloudStart(){
+ try{
+  cloudInit();
+  const {data:{session},error}=await cloud.auth.getSession();if(error)throw error;
+  if(!session){showAuth();return;}
+  cloudUser=session.user;
+  const pr=await cloud.from('profiles').select('id,email,role').eq('id',cloudUser.id).maybeSingle();
+  if(pr.error)throw pr.error;
+  if(!pr.data){await cloud.auth.signOut();showAuth();cloudMessage('این ایمیل هنوز توسط مدیر مجاز نشده است.',false);return;}
+  cloudProfile=pr.data;IS_ADMIN=cloudProfile.role==='admin';
+  showApp();
+  document.querySelectorAll('[data-admin-only]').forEach(x=>x.style.display=IS_ADMIN?'block':'none');
+  document.getElementById('todayBar').textContent='امروز: '+dstr(todayJ())+' — '+cloudProfile.email+(IS_ADMIN?' (مدیر)':'');
+  await cloudLoad();
+ }catch(e){showAuth();cloudMessage('خطا در اتصال یا دریافت اطلاعات: '+e.message,false);}
+}
+async function cloudLoad(){
+ const [p,g,x,s]=await Promise.all([
+  cloud.from('personnel').select('code,name').order('code'),
+  cloud.from('group_bills').select('id,jalali_date,subject,amount').order('jalali_date',{ascending:false}),
+  cloud.from('personal_expenses').select('id,jalali_date,personnel_code,personnel_name,subject,amount').order('jalali_date',{ascending:false}),
+  cloud.from('expense_subjects').select('subject').order('subject')
+ ]);
+ for(const r of [p,g,x,s])if(r.error)throw r.error;
+ people=(p.data||[]).map(r=>({id:String(r.code),code:String(r.code),name:r.name}));
+ groupBills=(g.data||[]).map(r=>({id:Number(r.id),date:parseStr(r.jalali_date),sub:r.subject,amt:Number(r.amount)})).filter(r=>r.date);
+ personalExp=(x.data||[]).map(r=>({id:Number(r.id),date:parseStr(r.jalali_date),pid:String(r.personnel_code),sub:r.subject,amt:Number(r.amount),personnelName:r.personnel_name})).filter(r=>r.date);
+ const dbSubjects=(s.data||[]).map(r=>r.subject);
+ subjects=Array.from(new Set([...(subjects||[]),...dbSubjects]));
+ renderPeople();refreshSelects();renderGroup();renderPersonal();renderBuyReport();renderPersonReport();
+ if(IS_ADMIN)await renderAllowedUsers();
+}
+function jalami(r){return String(r.y)+'/'+pad(r.m)+'/'+pad(r.d);}
+async function addPerson(){
+ if(!IS_ADMIN)return;const c=document.getElementById('pCode'),e=document.getElementById('pName');let code=en(c.value.trim()),name=e.value.trim();
+ if(!name){alert('نام را وارد کنید');return;}if(!code)code=nextCode();
+ const {error}=await cloud.from('personnel').insert({code,name});if(error){alert('ثبت پرسنل ناموفق بود: '+error.message);return;}
+ c.value='';e.value='';await cloudLoad();
+}
+async function addBulk(){
+ if(!IS_ADMIN)return;const lines=document.getElementById('pBulk').value.split(/\r?\n/);let added=0,skipped=[];
+ for(const line of lines){const l=line.trim();if(!l)continue;const parts=l.split(',');let code='',name=l;if(parts.length>1){code=en(parts.shift().trim());name=parts.join(',').trim();}
+ if(!name)continue;if(!code)code=nextCode();
+ const {error}=await cloud.from('personnel').upsert({code,name},{onConflict:'code'});if(error)skipped.push(code+': '+error.message);else added++;
+ }
+ await cloudLoad();document.getElementById('pBulk').value='';alert(fa(added)+' نفر ثبت/به‌روزرسانی شد'+(skipped.length?'\nموارد ناموفق: '+skipped.join('؛ '):''));
+}
+async function delPerson(id){
+ if(!IS_ADMIN)return;const p=personById(id);if(!p||!confirm('حذف «'+p.code+' - '+p.name+'»؟ خرجی‌های قبلی این شخص نیز حذف می‌شوند.'))return;
+ const x=await cloud.from('personal_expenses').delete().eq('personnel_code',p.code);if(x.error){alert(x.error.message);return;}
+ const r=await cloud.from('personnel').delete().eq('code',p.code);if(r.error){alert(r.error.message);return;}await cloudLoad();
+}
+async function addSubject(t){
+ const s=prompt('نام موضوع جدید:');if(!s||!s.trim())return;const subject=s.trim();
+ const {error}=await cloud.from('expense_subjects').upsert({subject,created_by:cloudUser.id},{onConflict:'subject'});if(error){alert(error.message);return;}
+ if(!subjects.includes(subject))subjects.push(subject);refreshSelects();document.getElementById(t).value=subject;
+}
+async function saveGroup(){
+ const d=readDate('gb'),sub=document.getElementById('gbSub').value,a=amtVal('gbAmt');
+ if(!d){alert('تاریخ نامعتبر است');return;}if(!sub){alert('موضوع را انتخاب کنید');return;}if(!a){alert('مبلغ را وارد کنید');return;}
+ const {error}=await cloud.from('group_bills').insert({id:Date.now(),jalali_date:jalami(d),subject:sub,amount:a,created_by:cloudUser.id});
+ if(error){alert('ثبت فاکتور ناموفق بود: '+error.message);return;}setAmt('gbAmt',0);await cloudLoad();alert('فاکتور ثبت شد');
+}
+async function delGroup(id){if(!confirm('حذف فاکتور؟'))return;const {error}=await cloud.from('group_bills').delete().eq('id',id);if(error){alert(error.message);return;}await cloudLoad();}
+async function savePersonal(){
+ const d=readDate('pe'),pid=document.getElementById('pePerson').value,sub=document.getElementById('peSub').value,a=amtVal('peAmt');
+ if(!d){alert('تاریخ نامعتبر است');return;}if(!pid){alert('پرسنل را انتخاب کنید');return;}if(!sub){alert('موضوع را انتخاب کنید');return;}if(!a){alert('مبلغ را وارد کنید');return;}
+ const p=personById(pid);if(!p){alert('پرسنل انتخاب‌شده پیدا نشد');return;}
+ const {error}=await cloud.from('personal_expenses').insert({id:Date.now(),jalali_date:jalami(d),personnel_code:p.code,personnel_name:p.name,subject:sub,amount:a,created_by:cloudUser.id});
+ if(error){alert('ثبت خرجی ناموفق بود: '+error.message);return;}setAmt('peAmt',0);await cloudLoad();alert('خرجی ثبت شد');
+}
+async function delPersonal(id){if(!confirm('حذف خرجی؟'))return;const {error}=await cloud.from('personal_expenses').delete().eq('id',id);if(error){alert(error.message);return;}await cloudLoad();}
+function renderPeople(){
+ document.getElementById('pCount').textContent=fa(people.length);const q=en(document.getElementById('pSearch').value.trim());let list=people.slice().sort((a,b)=>(parseInt(a.code)||0)-(parseInt(b.code)||0));if(q)list=list.filter(p=>p.name.includes(q)||p.code.includes(q));
+ let h='<tr><th>#</th><th>کد</th><th>نام</th>'+(IS_ADMIN?'<th>حذف</th>':'')+'</tr>';
+ if(!list.length)h+='<tr><td colspan="'+(IS_ADMIN?4:3)+'">پرسنلی ثبت نشده است</td></tr>';
+ list.forEach((p,i)=>{h+='<tr><td>'+fa(i+1)+'</td><td>'+escHtml(p.code)+'</td><td>'+escHtml(p.name)+'</td>'+(IS_ADMIN?'<td><button class="btn btn-d" onclick="delPerson(\''+p.id+'\')">حذف</button></td>':'')+'</tr>';});
+ document.getElementById('pTbl').innerHTML=h;
+}
+function escHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function personOptions(){return people.slice().sort((a,b)=>(parseInt(a.code)||0)-(parseInt(b.code)||0)).map(p=>'<option value="'+escHtml(p.id)+'">'+escHtml(p.code+' - '+p.name)+'</option>').join('');}
+async function addAllowedUser(){
+ if(!IS_ADMIN)return;const email=document.getElementById('allowEmail').value.trim().toLowerCase();if(!/^[^\s@]+@gmail\.com$/.test(email)){document.getElementById('allowMsg').textContent='ایمیل Gmail معتبر وارد کنید.';return;}
+ const {error}=await cloud.from('allowed_users').upsert({email},{onConflict:'email'});if(error){document.getElementById('allowMsg').textContent=error.message;return;}
+ document.getElementById('allowEmail').value='';document.getElementById('allowMsg').textContent='کاربر مجاز شد. حالا می‌تواند لینک ورود درخواست کند.';await renderAllowedUsers();
+}
+async function removeAllowedUser(email){if(!IS_ADMIN||email==='rezahdryb@gmail.com')return;if(!confirm('دسترسی '+email+' لغو شود؟'))return;const {error}=await cloud.from('allowed_users').delete().eq('email',email);if(error){alert(error.message);return;}await renderAllowedUsers();}
+async function renderAllowedUsers(){
+ const {data,error}=await cloud.from('allowed_users').select('email').order('email');if(error){document.getElementById('allowTbl').innerHTML='<tr><td>'+escHtml(error.message)+'</td></tr>';return;}
+ let h='<tr><th>ایمیل مجاز</th><th>عملیات</th></tr>';if(!data.length)h+='<tr><td colspan="2">کاربر اضافی ثبت نشده است</td></tr>';
+ (data||[]).forEach(x=>h+='<tr><td>'+escHtml(x.email)+'</td><td><button class="btn btn-d" onclick="removeAllowedUser(\''+escHtml(x.email)+'\')">لغو دسترسی</button></td></tr>');document.getElementById('allowTbl').innerHTML=h;
+}
+async function exportBackup(){
+ const data={v:7,people:people,groupBills:groupBills,personalExp:personalExp,subjects:subjects};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download='hazine-backup-'+tj.jy+'-'+pad(tj.jm)+'-'+pad(tj.jd)+'.json';a.click();
+}
+async function importBackup(){
+ if(!IS_ADMIN){alert('بازیابی پشتیبان فقط برای مدیر مجاز است.');return;}
+ try{
+  const d=JSON.parse(document.getElementById('bkIn').value);if(!d||!Array.isArray(d.people))throw new Error('فایل پشتیبان معتبر نیست');
+  for(const p of d.people){const {error}=await cloud.from('personnel').upsert({code:String(p.code),name:p.name},{onConflict:'code'});if(error)throw error;}
+  for(const g of (d.groupBills||[])){const {error}=await cloud.from('group_bills').upsert({id:Number(g.id),jalali_date:jalami(g.date),subject:g.sub,amount:Number(g.amt),created_by:cloudUser.id},{onConflict:'id'});if(error)throw error;}
+  for(const x of (d.personalExp||[])){const p=(d.people||[]).find(y=>String(y.id)===String(x.pid)||String(y.code)===String(x.pid));if(!p)continue;const {error}=await cloud.from('personal_expenses').upsert({id:Number(x.id),jalali_date:jalami(x.date),personnel_code:String(p.code),personnel_name:p.name,subject:x.sub,amount:Number(x.amt),created_by:cloudUser.id},{onConflict:'id'});if(error)throw error;}
+  for(const subject of (d.subjects||[])){const {error}=await cloud.from('expense_subjects').upsert({subject,created_by:cloudUser.id},{onConflict:'subject'});if(error)throw error;}
+  await cloudLoad();alert('اطلاعات پشتیبان به داده‌های مشترک اضافه/به‌روزرسانی شد.');
+ }catch(e){alert('بازیابی انجام نشد: '+e.message);}
+}
+async function seedPeople(){
+ if(!IS_ADMIN)return;const lines=document.getElementById('seedIn').value.split(/\r?\n/);let n=0;
+ for(const line of lines){const parts=line.trim().split(',');if(!line.trim())continue;const code=en((parts.shift()||'').trim()),name=parts.join(',').trim();if(!name)continue;const {error}=await cloud.from('personnel').upsert({code,name},{onConflict:'code'});if(!error)n++;}
+ await cloudLoad();document.getElementById('seedIn').value='';alert(fa(n)+' نفر بارگذاری شد.');
+}
+
+cloudStart();
 </script>
 </body>
 </html>
