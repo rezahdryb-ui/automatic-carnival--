@@ -97,7 +97,9 @@ button{font:inherit;border:none;background:none;cursor:pointer}
 <section class="screen on" id="s-welcome">
   <div class="logo-card">
     <img src="https://adasasanitaryware.ir/wp-content/uploads/2022/03/logo-2.png" alt="ADASA sanitary ware" referrerpolicy="no-referrer" onerror="this.classList.add('broken');this.nextElementSibling.classList.add('show')">
-    <div class="logo-fallback"><div class="circ"></div><b>ADASA</b><small>sanitary ware</small></div>
+    <div class="logo-fallback">
+      <div class="circ"></div><b>ADASA</b><small>sanitary ware</small>
+    </div>
   </div>
   <div class="wl-kicker">ADASA SANITARYWARE</div>
   <h1 class="wl-title">کاتالوگ جامع محصولات</h1>
@@ -106,37 +108,106 @@ button{font:inherit;border:none;background:none;cursor:pointer}
   <div class="wl-note">برای ورود، دکمه «شروع» را لمس کنید</div>
 </section>
 <section class="screen" id="s-menu">
-  <div class="m-head"><div class="brand">آداسا<small>تولیدی چینی بهداشتی — بافق، یزد</small></div><button class="icon-home" onclick="go('s-welcome')">⌂</button></div>
+  <div class="m-head">
+    <div class="brand">آداسا<small>تولیدی چینی بهداشتی — بافق، یزد</small></div>
+    <button class="icon-home" onclick="go('s-welcome')">⌂</button>
+  </div>
   <div class="menu-list">
-    <button class="mi" onclick="go('s-products')"><div class="ic">🚽</div><div><h3>محصولات توالت فرنگی</h3><p>۶ سری: آنجل، وال، ری، شارک، فایتر، کراب</p></div><div class="en">WC</div></button>
-    <button class="mi" onclick="go('s-valhang')"><div class="ic">🚽</div><div><h3>محصولات والهنگ</h3><p>سری والهنگ شل و والهنگ کورال</p></div><div class="en">VALHANG</div></button>
-    <button class="mi" onclick="go('s-about')"><div class="ic">✦</div><div><h3>درباره ما</h3><p>چرا چینی آداسا؟</p></div><div class="en">ABOUT US</div></button>
-    <button class="mi" onclick="go('s-contact')"><div class="ic">✆</div><div><h3>تماس با ما</h3><p>تلفن، واتساپ، اینستاگرام و آدرس کارخانه</p></div><div class="en">CONTACT US</div></button>
+    <button class="mi" onclick="go('s-products')">
+      <div class="ic">🚽</div>
+      <div><h3>محصولات توالت فرنگی</h3><p>۶ سری: آنجل، وال، ری، شارک، فایتر، کراب</p></div>
+      <div class="en">WC</div>
+    </button>
+    <button class="mi" onclick="go('s-valhang')">
+      <div class="ic">🚽</div>
+      <div><h3>محصولات والهنگ</h3><p>سری والهنگ شل و والهنگ کورال</p></div>
+      <div class="en">VALHANG</div>
+    </button>
+    <button class="mi" onclick="go('s-about')">
+      <div class="ic">✦</div>
+      <div><h3>درباره ما</h3><p>چرا چینی آداسا؟</p></div>
+      <div class="en">ABOUT US</div>
+    </button>
+    <button class="mi" onclick="go('s-contact')">
+      <div class="ic">✆</div>
+      <div><h3>تماس با ما</h3><p>مدیر عامل، مدیر فروش و آدرس کارخانه</p></div>
+      <div class="en">CONTACT US</div>
+    </button>
   </div>
 </section>
-<section class="screen" id="s-products"><div class="topbar"><button class="back" onclick="go('s-menu')">‹</button><div><h2>محصولات توالت فرنگی</h2><small id="p-count"></small></div></div><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
-<section class="screen" id="s-valhang"><div class="topbar"><button class="back" onclick="go('s-menu')">‹</button><div><h2>محصولات والهنگ</h2><small id="pl-count"></small></div></div><div class="chips" id="chips2"></div><div class="grid" id="grid2"></div></section>
+<section class="screen" id="s-products">
+  <div class="topbar">
+    <button class="back" onclick="go('s-menu')">‹</button>
+    <div><h2>محصولات توالت فرنگی</h2><small id="p-count"></small></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="screen" id="s-valhang">
+  <div class="topbar">
+    <button class="back" onclick="go('s-menu')">‹</button>
+    <div><h2>محصولات والهنگ</h2><small id="pl-count"></small></div>
+  </div>
+  <div class="chips" id="chips2"></div>
+  <div class="grid" id="grid2"></div>
+</section>
 <section class="screen" id="s-detail">
-  <div class="topbar"><button class="back" onclick="backList()">‹</button><div><h2 id="d-title"></h2><small>ADASA SANITARYWARE</small></div></div>
+  <div class="topbar">
+    <button class="back" onclick="backList()">‹</button>
+    <div><h2 id="d-title"></h2><small>ADASA SANITARYWARE</small></div>
+  </div>
   <div class="d-img"><img id="d-img" alt=""></div>
-  <div class="d-body"><span class="d-badge" id="d-series"></span><h3 id="d-name"></h3>
-    <div class="d-feats"><div>سیستم تخلیه واش‌داون با فلاش‌تانک پُرفشار</div><div>چینی لعاب‌خورده درجه یک، مقاوم و ضدجذب</div><div>درپوش یووی مقاوم و لولاهای ضدزنگ</div><div>ضد بو و کاملاً بهداشتی</div></div>
-    <div class="d-actions"><a class="a-call" href="tel:09132526328">✆ تماس برای سفارش</a><a class="a-wa" href="https://wa.me/989132526328" target="_blank">واتساپ</a></div>
+  <div class="d-body">
+    <span class="d-badge" id="d-series"></span>
+    <h3 id="d-name"></h3>
+    <div class="d-feats">
+      <div>سیستم تخلیه واش‌داون با فلاش‌تانک پُرفشار</div>
+      <div>چینی لعاب‌خورده درجه یک، مقاوم و ضدجذب</div>
+      <div>درپوش یووی مقاوم و لولاهای ضدزنگ</div>
+      <div>ضد بو و کاملاً بهداشتی</div>
+    </div>
+    <div class="d-actions">
+      <a class="a-call" href="tel:09132526328">✆ تماس برای سفارش</a>
+      <a class="a-wa" href="https://wa.me/989132526328" target="_blank">واتساپ</a>
+    </div>
     <button class="a-back" onclick="backList()">بازگشت</button>
   </div>
 </section>
 <section class="screen" id="s-about">
-  <div class="topbar"><button class="back" onclick="go('s-menu')">‹</button><div><h2>درباره آداسا</h2><small>ABOUT ADASA</small></div></div>
-  <div class="about-body"><div class="stat-row"><div class="stat"><b>۸</b><span>سری محصول</span></div><div class="stat"><b>۴</b><span>رنگ و طرح</span></div><div class="stat"><b>۱۰۰٪</b><span>چینی درجه یک</span></div></div>
-    <div class="ab-card"><h3>تولیدی چینی بهداشتی آداسا</h3><p>کارخانه آداسا در شهر صنعتی بافق استان یزد، با تکیه بر دانش فنی روز و خط تولید مدرن، سرویس‌های بهداشتی باکیفیت را با قیمتی رقابتی به بازار عرضه می‌کند. هر قطعه پس از کنترل کیفی دقیق، بسته‌بندی و روانه بازار می‌شود.</p></div>
-    <div class="ab-card"><h3>چرا چینی آداسا؟</h3><p>• سیستم تخلیه واش‌داون با شست‌وشوی کامل و کم‌صدا<br>• لعاب ضدجذب و ضدجرم که سال‌ها سفید و براق می‌ماند<br>• تنوع بی‌نظیر رنگ‌بندی: سفید، طوسی، مشکی و طرح کلکته<br>• طراحی ارگونومیک و مدرن مناسب هر سبک سرویس<br>• قطعات یدکی و خدمات پس از فروش مطمئن</p></div>
+  <div class="topbar">
+    <button class="back" onclick="go('s-menu')">‹</button>
+    <div><h2>درباره آداسا</h2><small>ABOUT ADASA</small></div>
+  </div>
+  <div class="about-body">
+    <div class="stat-row">
+      <div class="stat"><b>۸</b><span>سری محصول</span></div>
+      <div class="stat"><b>۴</b><span>رنگ و طرح</span></div>
+      <div class="stat"><b>۱۰۰٪</b><span>چینی درجه یک</span></div>
+    </div>
+    <div class="ab-card">
+      <h3>تولیدی چینی بهداشتی آداسا</h3>
+      <p>کارخانه آداسا در شهر صنعتی بافق استان یزد، با تکیه بر دانش فنی روز و خط تولید مدرن، سرویس‌های بهداشتی باکیفیت را با قیمتی رقابتی به بازار عرضه می‌کند. هر قطعه پس از کنترل کیفی دقیق، بسته‌بندی و روانه بازار می‌شود.</p>
+    </div>
+    <div class="ab-card">
+      <h3>چرا چینی آداسا؟</h3>
+      <p>• سیستم تخلیه واش‌داون با شست‌وشوی کامل و کم‌صدا<br>
+      • لعاب ضدجذب و ضدجرم که سال‌ها سفید و براق می‌ماند<br>
+      • تنوع بی‌نظیر رنگ‌بندی: سفید، طوسی، مشکی و طرح کلکته<br>
+      • طراحی ارگونومیک و مدرن مناسب هر سبک سرویس<br>
+      • قطعات یدکی و خدمات پس از فروش مطمئن</p>
+    </div>
   </div>
 </section>
 <section class="screen" id="s-contact">
-  <div class="m-head"><div class="brand">تماس با ما<small>همراه شما هستیم</small></div><button class="icon-home" onclick="go('s-menu')">‹</button></div>
+  <div class="m-head">
+    <div class="brand">تماس با ما<small>همراه شما هستیم</small></div>
+    <button class="icon-home" onclick="go('s-menu')">‹</button>
+  </div>
   <div class="c-list">
-    <a class="ci" href="tel:09132526328"><div class="ic" style="background:var(--teal3)">✆</div><div><b>تلفن فروش و واتساپ</b><span>0913 252 6328</span></div></a>
-    <a class="ci" href="https://wa.me/989132526328" target="_blank"><div class="ic" style="background:#3aa76d">✆</div><div><b>واتساپ</b><span>+98 913 252 6328</span></div></a>
+    <a class="ci" href="tel:09132526328"><div class="ic" style="background:var(--teal3)">✆</div><div><b>تلفن مدیر عامل — آقای رضایی</b><span>0913 252 6328</span></div></a>
+    <a class="ci" href="https://wa.me/989132526328" target="_blank"><div class="ic" style="background:#3aa76d">✆</div><div><b>واتساپ مدیر عامل — آقای رضایی</b><span>+98 913 252 6328</span></div></a>
+    <a class="ci" href="tel:09131515605"><div class="ic" style="background:#b07a1e">✆</div><div><b>مدیر فروش — آقای صادقیان</b><span>0913 151 5605</span></div></a>
+    <a class="ci" href="https://wa.me/989131515605" target="_blank"><div class="ic" style="background:#3aa76d">✆</div><div><b>واتساپ مدیر فروش</b><span>+98 913 151 5605</span></div></a>
     <a class="ci" href="https://instagram.com/chini_adasa" target="_blank"><div class="ic" style="background:#c13584">◎</div><div><b>اینستاگرام</b><span>@chini_adasa</span></div></a>
     <a class="ci" href="mailto:info@adasasanitaryware.ir"><div class="ic" style="background:#8a6fbf">✉</div><div><b>ایمیل</b><span>info@adasasanitaryware.ir</span></div></a>
   </div>
@@ -175,18 +246,62 @@ var SERIES_WC=['آنجل','وال','ری','شارک','فایتر','کراب'];
 var SERIES_PL=['والهنگ شل','والهنگ کورال'];
 var fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 var backTo='s-products';
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+ document.getElementById(id).classList.add('on');
+ window.scrollTo(0,0);
+}
 function imgOf(p,size){return IMG+p.i+'?size='+size+'x'+size+'&rs=fit';}
-function cardHtml(p,idx){return '<div class="card" onclick="openP('+idx+')"><div class="ph"><img src="'+imgOf(p,600)+'" alt="'+p.n+'" loading="eager" referrerpolicy="no-referrer"></div><div class="cb"><h4>'+(p.g==='wc'?'توالت فرنگی':'والهنگ')+' آداسا مدل '+p.n+'</h4><span>'+p.c+'</span></div></div>';}
-var curWC='همه';var chips=document.getElementById('chips');
-['همه'].concat(SERIES_WC).forEach(function(s){var b=document.createElement('button');b.className='chip'+(s==='همه'?' on':'');b.textContent=s;b.onclick=function(){curWC=s;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');renderWC();};chips.appendChild(b);});
-function renderWC(){var list=P.filter(p=>p.g==='wc'&&(curWC==='همه'||p.s===curWC));document.getElementById('p-count').textContent=fa(list.length)+' محصول';document.getElementById('grid').innerHTML=list.map(p=>cardHtml(p,P.indexOf(p))).join('');}
-var curPL='همه';var chips2=document.getElementById('chips2');
-['همه'].concat(SERIES_PL).forEach(function(s){var b=document.createElement('button');b.className='chip'+(s==='همه'?' on':'');b.textContent=s;b.onclick=function(){curPL=s;document.querySelectorAll('#chips2 .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');renderPL();};chips2.appendChild(b);});
-function renderPL(){var list=P.filter(p=>p.g==='pl'&&(curPL==='همه'||p.s===curPL));document.getElementById('pl-count').textContent=fa(list.length)+' محصول';document.getElementById('grid2').innerHTML=list.map(p=>cardHtml(p,P.indexOf(p))).join('');}
-function openP(i){var p=P[i];backTo=p.g==='pl'?'s-valhang':'s-products';document.getElementById('d-title').textContent='آداسا مدل '+p.n;document.getElementById('d-img').src=imgOf(p,900);document.getElementById('d-img').setAttribute('referrerpolicy','no-referrer');document.getElementById('d-series').textContent='سری '+p.s;document.getElementById('d-name').textContent=(p.g==='wc'?'توالت فرنگی':'والهنگ')+' آداسا مدل '+p.n+' — '+p.c;go('s-detail');}
+function cardHtml(p,idx){
+ return '<div class="card" onclick="openP('+idx+')">'+
+ '<div class="ph"><img src="'+imgOf(p,600)+'" alt="'+p.n+'" loading="eager" referrerpolicy="no-referrer"></div>'+
+ '<div class="cb"><h4>'+(p.g==='wc'?'توالت فرنگی':'والهنگ')+' آداسا مدل '+p.n+'</h4><span>'+p.c+'</span></div></div>';
+}
+var curWC='همه';
+var chips=document.getElementById('chips');
+['همه'].concat(SERIES_WC).forEach(function(s){
+ var b=document.createElement('button');
+ b.className='chip'+(s==='همه'?' on':'');
+ b.textContent=s;
+ b.onclick=function(){curWC=s;
+ document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('on'));
+ b.classList.add('on');renderWC();};
+ chips.appendChild(b);
+});
+function renderWC(){
+ var list=P.filter(p=>p.g==='wc'&&(curWC==='همه'||p.s===curWC));
+ document.getElementById('p-count').textContent=fa(list.length)+' محصول';
+ document.getElementById('grid').innerHTML=list.map(p=>cardHtml(p,P.indexOf(p))).join('');
+}
+var curPL='همه';
+var chips2=document.getElementById('chips2');
+['همه'].concat(SERIES_PL).forEach(function(s){
+ var b=document.createElement('button');
+ b.className='chip'+(s==='همه'?' on':'');
+ b.textContent=s;
+ b.onclick=function(){curPL=s;
+ document.querySelectorAll('#chips2 .chip').forEach(c=>c.classList.remove('on'));
+ b.classList.add('on');renderPL();};
+ chips2.appendChild(b);
+});
+function renderPL(){
+ var list=P.filter(p=>p.g==='pl'&&(curPL==='همه'||p.s===curPL));
+ document.getElementById('pl-count').textContent=fa(list.length)+' محصول';
+ document.getElementById('grid2').innerHTML=list.map(p=>cardHtml(p,P.indexOf(p))).join('');
+}
+function openP(i){
+ var p=P[i];
+ backTo=p.g==='pl'?'s-valhang':'s-products';
+ document.getElementById('d-title').textContent='آداسا مدل '+p.n;
+ document.getElementById('d-img').src=imgOf(p,900);
+ document.getElementById('d-img').setAttribute('referrerpolicy','no-referrer');
+ document.getElementById('d-series').textContent='سری '+p.s;
+ document.getElementById('d-name').textContent=(p.g==='wc'?'توالت فرنگی':'والهنگ')+' آداسا مدل '+p.n+' — '+p.c;
+ go('s-detail');
+}
 function backList(){go(backTo);}
-renderWC();renderPL();
+renderWC();
+renderPL();
 </script>
 </body>
 </html>
