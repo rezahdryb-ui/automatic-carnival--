@@ -37,6 +37,7 @@ td{padding:7px 6px;border-bottom:1px solid #e4e9ef;text-align:center}
 <header>
 <h1>📋 برنامه خرجی پرسنل</h1>
 <div class="today" id="todayBar"></div>
+<button class="btn btn-m" id="logoutBtn" onclick="cloudLogout()" style="display:none">خروج</button>
 </header>
 <div class="wrap" id="authWrap" style="max-width:560px">
  <div class="card">
@@ -56,13 +57,8 @@ td{padding:7px 6px;border-bottom:1px solid #e4e9ef;text-align:center}
 </nav>
 <div class="wrap" id="appWrap" style="display:none">
 <section id="personnel">
-<div class="card" data-admin-only style="display:none">
-<h2>افزودن پرسنل جدید</h2>
-<div class="row"><div style="flex:0 0 130px"><label>کد پرسنلی</label><input id="pCode" inputmode="numeric"></div><div><label>نام و نام خانوادگی</label><input id="pName"></div><div style="flex:0 0 auto"><label>&nbsp;</label><button class="btn btn-p" onclick="addPerson()">افزودن</button></div></div>
-<p class="hint">اگر کد را خالی بگذارید خودکار شماره می‌خورد.</p></div>
-<div class="card" data-admin-only style="display:none"><h2>افزودن گروهی (هر خط: کد,نام)</h2><textarea id="pBulk" rows="6" placeholder="198,صابر قلندری"></textarea><button class="btn btn-p" onclick="addBulk()">افزودن همه</button></div>
 <div class="card" data-admin-only style="display:none"><h2>مدیریت کاربران مجاز</h2><label>ایمیل Gmail کاربر جدید</label><input id="allowEmail" type="email" placeholder="name@gmail.com" dir="ltr"><button class="btn btn-p" onclick="addAllowedUser()">افزودن کاربر</button><div id="allowMsg" class="hint"></div><div class="tbl-wrap"><table id="allowTbl"></table></div></div>
-<div class="card">
+<div class="card" data-admin-only style="display:none">
 <h2>افزودن پرسنل جدید</h2>
 <div class="row">
 <div style="flex:0 0 130px"><label>کد پرسنلی</label><input id="pCode" inputmode="numeric"></div>
@@ -71,7 +67,7 @@ td{padding:7px 6px;border-bottom:1px solid #e4e9ef;text-align:center}
 </div>
 <p class="hint">اگر کد را خالی بگذارید خودکار شماره می‌خورد.</p>
 </div>
-<div class="card">
+<div class="card" data-admin-only style="display:none">
 <h2>افزودن گروهی (هر خط: کد,نام)</h2>
 <textarea id="pBulk" rows="6" placeholder="198,صابر قلندری"></textarea>
 <button class="btn btn-p" onclick="addBulk()">افزودن همه</button>
@@ -157,13 +153,13 @@ td{padding:7px 6px;border-bottom:1px solid #e4e9ef;text-align:center}
 <section id="backup" style="display:none">
 <div class="card">
 <h2>پشتیبان‌گیری و بازیابی</h2>
-<p class="hint">اطلاعات در حافظه‌ی مرورگر همین دستگاه ذخیره می‌شود.</p>
+<p class="hint">اطلاعات در پایگاه داده مشترک ذخیره می‌شود و همه کاربران مجاز آن را می‌بینند.</p>
 <button class="btn btn-p" onclick="exportBackup()">⬇ دریافت فایل پشتیبان</button>
 <label>بازیابی: محتوای فایل پشتیبان را اینجا بچسبانید</label>
 <textarea id="bkIn" rows="5"></textarea>
 <button class="btn btn-o" onclick="importBackup()">بازیابی</button>
 </div>
-<div class="card">
+<div class="card" data-admin-only style="display:none">
 <h2>بارگذاری لیست پرسنل</h2>
 <p class="hint">هر خط: کد,نام — رکوردهای فاکتور و خرجی حفظ می‌شوند.</p>
 <textarea id="seedIn" rows="6" placeholder="198,صابر قلندری"></textarea>
@@ -292,7 +288,7 @@ refreshSelects();
 /* Cloud edition: original Hazine Web App interface, Supabase-backed shared data */
 const CLOUD_URL='https://egedatxfvsdhrztfoana.supabase.co';
 const CLOUD_KEY='sb_publishable_T1fK_SjkuTC9qIsCnHTOIg_nbzYggXv';
-let cloud=null, cloudUser=null, cloudProfile=null, IS_ADMIN=false, cloudBusy=false;
+var cloud=null, cloudUser=null, cloudProfile=null, IS_ADMIN=false, cloudBusy=false;
 function cloudMessage(t,ok){const e=document.getElementById('authMsg');if(e){e.textContent=t;e.style.color=ok?'#16834c':'#b42318';}}
 function cloudInit(){if(!window.supabase)throw new Error('کتابخانه اتصال بارگذاری نشده؛ صفحه را دوباره بارگذاری کنید.');cloud=window.supabase.createClient(CLOUD_URL,CLOUD_KEY);}
 async function sendMagicLink(){
@@ -303,7 +299,8 @@ async function sendMagicLink(){
  catch(e){cloudMessage('ارسال لینک ناموفق بود: '+e.message,false);}finally{btn.disabled=false;}
 }
 function showAuth(){document.getElementById('authWrap').style.display='block';document.getElementById('appNav').style.display='none';document.getElementById('appWrap').style.display='none';}
-function showApp(){document.getElementById('authWrap').style.display='none';document.getElementById('appNav').style.display='flex';document.getElementById('appWrap').style.display='block';}
+function showApp(){document.getElementById('authWrap').style.display='none';document.getElementById('appNav').style.display='flex';document.getElementById('appWrap').style.display='block';document.getElementById('logoutBtn').style.display='inline-block';}
+async function cloudLogout(){if(cloud)await cloud.auth.signOut();location.reload();}
 async function cloudStart(){
  try{
   cloudInit();
