@@ -341,9 +341,9 @@ async function addPerson(){
  c.value='';e.value='';await cloudLoad();
 }
 async function addBulk(){
- if(!IS_ADMIN)return;const lines=document.getElementById('pBulk').value.split(/\r?\n/);let added=0,skipped=[];
+ if(!IS_ADMIN)return;const lines=document.getElementById('pBulk').value.split(/\r?\n/);let added=0,skipped=[],auto=Number(nextCode())||1;
  for(const line of lines){const l=line.trim();if(!l)continue;const parts=l.split(',');let code='',name=l;if(parts.length>1){code=en(parts.shift().trim());name=parts.join(',').trim();}
- if(!name)continue;if(!code)code=nextCode();
+ if(!name)continue;if(!code)code=String(auto++);
  const {error}=await cloud.from('personnel').upsert({code,name},{onConflict:'code'});if(error)skipped.push(code+': '+error.message);else added++;
  }
  await cloudLoad();document.getElementById('pBulk').value='';alert(fa(added)+' نفر ثبت/به‌روزرسانی شد'+(skipped.length?'\nموارد ناموفق: '+skipped.join('؛ '):''));
