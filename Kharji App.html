@@ -167,6 +167,7 @@ td{padding:7px 6px;border-bottom:1px solid #e4e9ef;text-align:center}
 </div>
 </section>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function dv(a,b){return~~(a/b)}
 function md(a,b){return a-~~(a/b)*b}
@@ -193,7 +194,7 @@ function fa(n){return String(n).replace(/\d/g,function(d){return faD[+d]})}
 function en(s){return String(s).replace(/[۰-۹]/g,function(d){return faD.indexOf(d)})}
 function money(n){return fa(Number(n||0).toLocaleString("en-US"))+" ریال"}
 function pad(x){return String(x).length<2?"0"+x:String(x)}
-function dstr(r){return fa(r.y)+"/"+fa(pad(r.m))+"/"+fa(pad(r.d))}
+function dstr(r){var y=r.jy!==undefined?r.jy:r.y,m=r.jm!==undefined?r.jm:r.m,d=r.jd!==undefined?r.jd:r.d;return fa(y)+"/"+fa(pad(m))+"/"+fa(pad(d))}
 function dnum(r){return r.y*10000+r.m*100+r.d}
 function get(k,d){try{var v=localStorage.getItem("hp_"+k);return v?JSON.parse(v):d}catch(e){return d}}
 function set(k,v){try{localStorage.setItem("hp_"+k,JSON.stringify(v))}catch(e){}}
@@ -333,7 +334,7 @@ async function cloudLoad(){
  renderPeople();refreshSelects();renderGroup();renderPersonal();renderBuyReport();renderPersonReport();
  if(IS_ADMIN)await renderAllowedUsers();
 }
-function jalami(r){return String(r.y)+'/'+pad(r.m)+'/'+pad(r.d);}
+function jalami(r){var y=r.jy!==undefined?r.jy:r.y,m=r.jm!==undefined?r.jm:r.m,d=r.jd!==undefined?r.jd:r.d;return String(y)+'/'+pad(m)+'/'+pad(d);}
 async function addPerson(){
  if(!IS_ADMIN)return;const c=document.getElementById('pCode'),e=document.getElementById('pName');let code=en(c.value.trim()),name=e.value.trim();
  if(!name){alert('نام را وارد کنید');return;}if(!code)code=nextCode();
