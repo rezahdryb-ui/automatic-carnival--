@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه مدیریت مساعده پرسنل</title>
+<style>body{font-family:Tahoma,Arial;background:#f2f4f7;color:#1e3a5f;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;text-align:center}p{line-height:2}</style>
+</head>
+<body>
+<p id="status">در حال بارگذاری سامانه مساعده…</p>
+<script>
+(async function(){
+ try{
+  var names=['mosaaledeh-data-01.txt','mosaaledeh-data-02.txt','mosaaledeh-data-03.txt','mosaaledeh-data-04.txt','mosaaledeh-data-05.txt'];
+  var responses=await Promise.all(names.map(function(n){return fetch('./'+n,{cache:'no-store'});}));
+  if(responses.some(function(r){return !r.ok;}))throw new Error('دریافت فایل‌های برنامه ناموفق بود؛ صفحه را دوباره بارگذاری کنید.');
+  var b64=(await Promise.all(responses.map(function(r){return r.text();}))).join('');
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  if(typeof DecompressionStream==='undefined')throw new Error('مرورگر شما از بازکردن نسخه فشرده پشتیبانی نمی‌کند.');
+  var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  var html=await new Response(stream).text();
+  document.open();document.write(html);document.close();
+ }catch(e){document.getElementById('status').textContent='خطا در بارگذاری سامانه: '+e.message;}
+})();
+</script>
+</body>
+</html>
