@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f766e">
+<title>انبار - نسخه آنلاین</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f1f5f4;color:#111;font-family:Tahoma,Vazirmatn,Segoe UI,sans-serif;touch-action:manipulation;padding-bottom:96px}
+header{background:#0f766e;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:17px}
+header small{font-size:11.5px;opacity:.92}
+#dateBar{background:#134e4a;color:#fff;font-size:12.5px;padding:8px 14px;text-align:center;line-height:1.9}
+main{max-width:860px;margin:0 auto;padding:12px 12px 20px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h2{margin:0 0 10px;font-size:15.5px;color:#0f766e}
+label{font-size:13.5px;display:block;margin-bottom:5px;color:#374151}
+input,select,textarea{width:100%;padding:13px 12px;border:1.5px solid #d1d5db;border-radius:12px;font-size:16px !important;background:#fff;margin-bottom:2px}
+textarea{min-height:96px;font-size:15px !important}
+input:focus{border-color:#0f766e;outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1;min-width:150px}
+button.btn{background:#0f766e;color:#fff;border:0;border-radius:13px;padding:14px 16px;font-size:16px;width:100%;min-height:52px;cursor:pointer;font-weight:bold}
+button.btn2{background:#111827;color:#fff;border:0;border-radius:13px;padding:13px 14px;font-size:15px;min-height:50px;cursor:pointer;width:100%}
+button.danger{background:#dc2626;color:#fff;border:0;border-radius:10px;padding:12px 12px;font-size:14px;min-height:46px;cursor:pointer}
+button.editb{background:#f59e0b;color:#fff;border:0;border-radius:10px;padding:11px 10px;font-size:13px;min-height:46px;cursor:pointer;min-width:70px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+th,td{border:1px solid #e5e7eb;padding:9px 6px;text-align:center}
+th{background:#f0fdfa;color:#0f766e;font-size:12.5px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kpi div{background:#f0fdfa;border:1px solid #99f6e0;border-radius:13px;padding:12px;text-align:center}
+.kpi b{font-size:21px;display:block}
+.muted{font-size:12px;color:#6b7280;line-height:1.9}
+.slist{border:1.5px solid #d1d5db;border-radius:12px;max-height:190px;overflow:auto;margin-top:6px;background:#fff}
+.pitem{padding:13px 10px;border-bottom:1px solid #f0f0f0;font-size:15px;cursor:pointer}
+.pitem.sel{background:#0f766e;color:#fff;font-weight:bold}
+.chosen{background:#f0fdfa;border:1px dashed #0f766e;border-radius:11px;padding:9px 10px;font-size:13.5px;margin-top:6px;color:#0f766e}
+.clearlink{background:none;border:0;color:#dc2626;font-size:13px;margin-top:4px;cursor:pointer;padding:10px}
+.gbox{border:1px solid #e5e7eb;border-radius:13px;padding:10px;margin-top:10px;background:#fcfdfd}
+.ghead{background:#f0fdfa;border:1px solid #99f6e0;border-radius:10px;padding:9px 10px;font-size:13.5px;line-height:2}
+.gbtns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.gbtns button{flex:1;min-width:110px}
+.editbar{background:#fef3c7;border:1px solid #fbbf24;border-radius:12px;padding:10px;margin-top:10px;font-size:13.5px;line-height:2}
+nav#tabs{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;overflow-x:auto;z-index:30;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav#tabs button{flex:1;min-width:86px;border:0;background:none;padding:9px 4px;font-size:11.5px;color:#6b7280;cursor:pointer;border-radius:10px}
+nav#tabs button span{font-size:21px;display:block}
+nav#tabs button.active{background:#0f766e;color:#fff}
+.install{background:#fffbeb;border:1px solid #fcd34d;border-radius:13px;padding:10px 12px;font-size:12.5px;line-height:2;margin-bottom:12px}
+#modalBack{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:22px}
+#modalBox{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:360px;text-align:center}
+#modalTxt{font-size:15px;line-height:2.1;margin-bottom:16px}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important;color:#000}}
+#authGate{position:fixed;inset:0;z-index:1000;background:#f1f5f4;display:flex;align-items:center;justify-content:center;padding:18px}#authCard{width:100%;max-width:420px;background:#fff;border:1px solid #d1d5db;border-radius:18px;padding:22px;box-shadow:0 8px 30px #0001}#authCard h2{color:#0f766e;margin-top:0}#authMsg{font-size:13px;line-height:2;color:#b91c1c;min-height:26px}#userBar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;font-size:12px}#userBar button{width:auto;min-height:34px;padding:6px 12px;font-size:12px}#adminPanel{border:1px solid #99f6e0;background:#f0fdfa}#adminPanel table{font-size:12px}#adminPanel button{min-height:36px;padding:7px;font-size:12px}@media print{#authGate,#userBar{display:none!important}}
+</style>
+</head>
+<body>
+<div id="authGate"><div id="authCard"><h2>ورود به انبار آنلاین</h2><p class="muted">برای مشاهده و ثبت اطلاعات مشترک، ایمیل مجاز خود را وارد کنید. لینک ورود به ایمیل شما ارسال می‌شود.</p><label>ایمیل</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"><button id="authSend" class="btn" type="button" onclick="sendAnbarMagicLink()">ارسال لینک ورود</button><div id="authMsg"></div></div></div>
+<header>
+<h1>📦 انبار بسته‌بندی</h1>
+<small>نسخه آنلاین • جست‌وجوی کالا • تاریخ خودکار • ویرایش و تجمیع</small><div id="userBar" style="display:none"><span id="signedUser"></span><div style="display:flex;gap:6px"><button class="btn2" onclick="openAnbarAdmin()" id="adminOpen" style="display:none">مدیریت کاربران</button><button class="btn2" onclick="anbarLogout()">خروج</button></div></div>
+</header>
+<div id="dateBar">در حال خواندن تاریخ از کامپیوتر...</div>
+<main>
+<div class="install" id="installTip">تاریخ روز خودکار از سیستم خوانده می‌شود. ورود به تاریخ تجمیع می‌شود. حواله به شماره + نماینده تجمیع می‌شود.<br><button type="button" onclick="document.getElementById('installTip').style.display='none'" style="margin-top:6px;padding:10px">فهمیدم</button></div>
+<section id="adminPanel" class="card" style="display:none"><h2>مدیریت کاربران مجاز</h2><div class="row"><div><label>ایمیل کاربر جدید</label><input id="newAllowedEmail" type="email" placeholder="name@example.com"></div><div style="align-self:end"><button class="btn" onclick="addAnbarAllowedUser()">افزودن کاربر</button></div></div><div id="allowedMsg" class="muted"></div><table id="allowedTable"></table><button class="btn2" style="margin-top:8px" onclick="closeAnbarAdmin()">بستن</button></section>
+<section id="tab-dashboard" class="card">
+<h2>داشبورد امروز <span id="todayLbl"></span></h2>
+<div><label>انبار</label><select id="dashWarehouse"></select></div>
+<div style="margin-top:8px"><input id="dashSearch" placeholder="🔍 جست‌وجوی کالا / کد"></div>
+<div class="kpi">
+<div><b id="k1">۰</b><span>کالا</span></div>
+<div><b id="k2">۰</b><span>بسته‌بندی امروز</span></div>
+<div><b id="k3">۰</b><span>خروج امروز</span></div>
+<div><b id="k4">۰</b><span>موجودی</span></div>
+</div>
+<div style="overflow:auto"><table id="dashTable"></table></div>
+</section>
+<section id="tab-products" class="card" style="display:none">
+<h2>کالاها</h2>
+<div class="row">
+<div><label>کد</label><input id="pCode" inputmode="numeric" placeholder="101"></div>
+<div><label>نام</label><input id="pName" placeholder="نام کالا"></div>
+</div>
+<div style="margin-top:10px"><button type="button" class="btn" onclick="addProduct()">➕ افزودن کالا</button></div>
+<h2 style="margin-top:14px">افزودن گروهی</h2>
+<p class="muted">هر خط: کد - نام</p>
+<textarea id="bulk" placeholder="101 - رب کوچک&#10;102 - رب بزرگ"></textarea>
+<div style="margin-top:8px"><button type="button" class="btn2" onclick="bulkAdd()">ثبت گروهی</button></div>
+<input id="pSearch" style="margin-top:10px" placeholder="🔍 جست‌وجو">
+<div style="overflow:auto"><table id="pTable"></table></div>
+</section>
+<section id="tab-warehouses" class="card" style="display:none">
+<h2>انبارها</h2>
+<div><label>نام انبار جدید</label><input id="wName" placeholder="مثل انبار افغانستان"></div>
+<div style="margin-top:8px"><button type="button" class="btn" onclick="addWarehouse()">➕ افزودن انبار</button></div>
+<div style="overflow:auto"><table id="wTable"></table></div>
+</section>
+<section id="tab-entry" class="card" style="display:none">
+<h2>ثبت بسته‌بندی (ورود)</h2>
+<div class="row">
+<div><label>تاریخ شمسی (خودکار)</label><input id="eDate" inputmode="numeric" placeholder="1405/08/21"></div>
+<div><label>انبار مقصد</label><select id="eWarehouse"></select></div>
+</div>
+<div style="margin-top:8px">
+<label>کالا - بنویس تا پیدا شود، بعد لمس کن</label>
+<input id="eProdSearch" placeholder="🔍 نام یا کد را بنویس...">
+<div id="eProdList" class="slist"></div>
+<div id="eProdChosen" class="chosen">انتخاب نشده</div>
+<button type="button" class="clearlink" onclick="clearProd('e')">پاک کردن انتخاب</button>
+</div>
+<div class="row" style="margin-top:8px">
+<div><label>تعداد</label><input id="eQty" type="number" inputmode="numeric" min="1" step="1" placeholder="0"></div>
+<div><label>توضیح</label><input id="eDesc" placeholder="اختیاری"></div>
+</div>
+<div id="entryAddBox" class="grid2" style="margin-top:10px">
+<button type="button" class="btn" onclick="addEntry()">✅ ثبت ورود</button>
+<button type="button" class="btn2" onclick="setToday('eDate')">امروز</button>
+</div>
+<div id="entryEditBox" class="editbar" style="display:none">
+در حال ویرایش: <b id="editEntryInfo"></b><br>
+می‌توانی کالا، تعداد، تاریخ، انبار و توضیح را عوض کنی، بعد ذخیره بزن. یا همین مورد را حذف کن.
+<div class="grid2" style="margin-top:8px">
+<button type="button" class="btn" onclick="saveEntryEdit()">💾 ذخیره ویرایش</button>
+<button type="button" class="btn2" onclick="cancelEditEntry()">انصراف</button>
+</div>
+<div style="margin-top:8px"><button type="button" class="danger" style="width:100%" onclick="deleteEditingEntry()">🗑 حذف همین مورد</button></div>
+</div>
+<h2 style="margin-top:14px">ورودها - تجمیع به تاریخ</h2>
+<p class="muted">هر تاریخ + انبار یک گروه است. ویرایش را بزن تا همان ردیف بالا بیاید.</p>
+<div id="eGroups"></div>
+</section>
+<section id="tab-exit" class="card" style="display:none">
+<h2>حواله فروش (خروج)</h2>
+<div class="row">
+<div><label>شماره حواله</label><input id="xNo" inputmode="numeric" placeholder="5001"></div>
+<div><label>نماینده / بن</label><input id="xRep" placeholder="نام نماینده"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div><label>تاریخ (خودکار)</label><input id="xDate" inputmode="numeric" placeholder="1405/08/21"></div>
+<div><label>از انبار</label><select id="xWarehouse"></select></div>
+</div>
+<div style="margin-top:8px">
+<label>کالا - جست‌وجو و انتخاب</label>
+<input id="xProdSearch" placeholder="🔍 نام یا کد را بنویس...">
+<div id="xProdList" class="slist"></div>
+<div id="xProdChosen" class="chosen">انتخاب نشده</div>
+<button type="button" class="clearlink" onclick="clearProd('x')">پاک کردن انتخاب</button>
+</div>
+<div style="margin-top:8px"><label>تعداد</label><input id="xQty" type="number" inputmode="numeric" min="1"></div>
+<div id="havalehCreateBox" style="margin-top:8px">
+<div><button type="button" class="btn2" onclick="addToHavaleh()">➕ اضافه به حواله</button></div>
+<div style="overflow:auto"><table id="tmpTable"></table></div>
+<div class="grid2" style="margin-top:10px">
+<button type="button" class="btn" onclick="saveHavaleh()">🧾 ثبت حواله</button>
+<button type="button" class="btn2" onclick="clearHavaleh()">انصراف</button>
+</div>
+</div>
+<div id="exitEditBox" class="editbar" style="display:none">
+در حال ویرایش ردیف حواله: <b id="editExitInfo"></b>
+<div class="grid2" style="margin-top:8px">
+<button type="button" class="btn" onclick="saveExitEdit()">💾 ذخیره ویرایش</button>
+<button type="button" class="btn2" onclick="cancelEditExit()">انصراف</button>
+</div>
+<div style="margin-top:8px"><button type="button" class="danger" style="width:100%" onclick="deleteEditingExit()">🗑 حذف همین قلم</button></div>
+</div>
+<div id="havalehHeadEditBox" class="editbar" style="display:none">
+در حال ویرایش سربرگ حواله: <b id="editHavalehInfo"></b><br>
+شماره، نماینده، تاریخ و انبار بالا را عوض کن تا برای کل این حواله اعمال شود.
+<div class="grid2" style="margin-top:8px">
+<button type="button" class="btn" onclick="saveHavalehHeadEdit()">💾 ذخیره سربرگ</button>
+<button type="button" class="btn2" onclick="cancelHavalehHeadEdit()">انصراف</button>
+</div>
+</div>
+<h2 style="margin-top:14px">حواله‌ها - تجمیع به شماره + نماینده</h2>
+<p class="muted">هر شماره حواله + نماینده یک گروه است.</p>
+<div id="xGroups"></div>
+</section>
+<section id="tab-reports" class="card" style="display:none">
+<h2>گزارش‌ها</h2>
+<div class="row">
+<div><label>از تاریخ</label><input id="rFrom" inputmode="numeric" placeholder="1405/01/01"></div>
+<div><label>تا تاریخ</label><input id="rTo" inputmode="numeric" placeholder="1405/12/29"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<div><label>انبار</label><select id="rWarehouse"></select></div>
+</div>
+<div style="margin-top:8px">
+<label>کالا - جست‌وجو (خالی = همه)</label>
+<input id="rProdSearch" placeholder="🔍 همه کالاها یا جست‌وجو...">
+<div id="rProdList" class="slist"></div>
+<div id="rProdChosen" class="chosen">همه کالاها</div>
+<button type="button" class="clearlink" onclick="clearProd('r')">همه کالاها</button>
+</div>
+<div style="margin-top:10px"><button type="button" class="btn" onclick="runReports()">نمایش گزارش</button></div>
+<div class="grid2" style="margin-top:8px">
+<button type="button" class="btn2" onclick="printReport()">🖨 چاپ / PDF</button>
+<button type="button" class="btn2" onclick="exportExcel()">⬇️ اکسل</button>
+</div>
+<div id="repOut" style="margin-top:12px"></div>
+</section>
+<section id="tab-backup" class="card" style="display:none">
+<h2>پشتیبان‌گیری</h2>
+<p class="muted">هفته‌ای یک‌بار پشتیبان بگیر و نگه دار.</p>
+<div style="margin-top:8px"><button type="button" class="btn" onclick="exportDB()">⬇️ دانلود پشتیبان</button></div>
+<div style="margin-top:10px"><label>بازیابی از فایل</label><input type="file" id="impFile" accept=".json,application/json" onchange="importDB(event)"></div>
+<div style="margin-top:10px"><button type="button" class="danger" onclick="wipe()" style="width:100%">حذف همه اطلاعات</button></div>
+<p class="muted" id="dbInfo"></p>
+</section>
+</main>
+<nav id="tabs">
+<button type="button" data-t="dashboard" class="active"><span>🏠</span>خانه</button>
+<button type="button" data-t="products"><span>📋</span>کالاها</button>
+<button type="button" data-t="warehouses"><span>🏬</span>انبارها</button>
+<button type="button" data-t="entry"><span>📥</span>ورود</button>
+<button type="button" data-t="exit"><span>🧾</span>حواله</button>
+<button type="button" data-t="reports"><span>📊</span>گزارش</button>
+<button type="button" data-t="backup"><span>💾</span>پشتیبان</button>
+</nav>
+<div id="modalBack">
+<div id="modalBox">
+<div id="modalTxt">حذف شود؟</div>
+<div style="display:flex;gap:10px">
+<button type="button" id="modalYes" class="danger" style="flex:1">بله، حذف شود</button>
+<button type="button" id="modalNo" class="btn2" style="flex:1">انصراف</button>
+</div>
+</div>
+</div>
+<div id="printArea"></div>
+<script>
+function div(a,b){return Math.floor(a/b)}function mod(a,b){return a-Math.floor(a/b)*b}
+function jalCal(jy){var breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];var bl=breaks.length,gy=jy+621,leapJ=-14,jp=breaks[0],jm,jump,leapG,march,n,i;for(i=1;i<bl;i++){jm=breaks[i];jump=jm-jp;if(jy<jm)break;leapJ=leapJ+div(jump,33)*8+div(mod(jump,33),4);jp=jm}n=jy-jp;leapJ=leapJ+div(n,33)*8+div(mod(n,33)+3,4);if(mod(jump,33)===4&&jump-n===4)leapJ+=1;leapG=div(gy,4)-div((div(gy,100)+1)*3,4)-150;march=20+leapJ-leapG;if(jump-n<6)n=n-jump+div(jump+4,33)*33;leap=mod(mod(n+1,33)-1,4);if(leap===-1)leap=4;return{leap:leap,gy:gy,march:march}}
+function g2d(gy,gm,gd){var d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;d=d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752;return d}
+function d2g(jdn){var j=4*jdn+139361631;j=j+div(div(4*jdn+183187720,146097)*3,4)*4-3908;var i=div(mod(j,1461),4)*5+308;var gd=div(mod(i,153),5)+1;var gm=mod(div(i,153),12)+1;var gy=div(j,1461)-100100+div(8-gm,6);return{gy:gy,gm:gm,gd:gd}}
+function d2j(jdn){var gy=d2g(jdn).gy,jy=gy-621,r=jalCal(jy),jdn1f=g2d(gy,3,r.march),jd,jm,k;k=jdn-jdn1f;if(k>=0){if(k<=185){jm=1+div(k,31);jd=mod(k,31)+1;return{jy:jy,jm:jm,jd:jd}}else k-=186}else{jy-=1;k+=179;if(r.leap===1)k+=1}jm=7+div(k,30);jd=mod(k,30)+1;return{jy:jy,jm:jm,jd:jd}}
+function toJalaali(gy,gm,gd){return d2j(g2d(gy,gm,gd))}
+function pad2(n){n=parseInt(n);return(n<10?'0':'')+n}
+function fmtJ(j){return j.jy+'/'+pad2(j.jm)+'/'+pad2(j.jd)}
+function fa(n){n=String(n);var p='۰۱۲۳۴۵۶۷۸۹';return n.replace(/[0-9]/g,function(d){return p[d]})}
+function en(s){s=String(s||'');s=s.replace(/[۰-۹]/g,function(c){return'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)});s=s.replace(/[٠-٩]/g,function(c){return'٠١٢٣٤٥٦٧٨٩'.indexOf(c)});return s}
+function normD(s){s=en(s).trim().replace(/-/g,'/');var m=s.match(/(\d{4})\D?(\d{1,2})\D?(\d{1,2})/);if(!m)return'';return m[1]+'/'+pad2(m[2])+'/'+pad2(m[3])}
+function escH(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function todayShamsi(){try{var d=new Date();var fmt=new Intl.DateTimeFormat('fa-IR-u-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'});var parts=fmt.formatToParts(d);var y='',m='',dd='';for(var i=0;i<parts.length;i++){if(parts[i].type==='year')y=parts[i].value;if(parts[i].type==='month')m=parts[i].value;if(parts[i].type==='day')dd=parts[i].value}if(y&&m&&dd)return y+'/'+m+'/'+dd;}catch(e){}var d2=new Date();return fmtJ(toJalaali(d2.getFullYear(),d2.getMonth()+1,d2.getDate()));}
+function todayGregorian(){var d=new Date();return d.getFullYear()+'/'+pad2(d.getMonth()+1)+'/'+pad2(d.getDate())}
+function todayWeekday(){try{return new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(new Date())}catch(e){return''}}
+function refreshDateBar(){var sh=todayShamsi();var g=todayGregorian();var w=todayWeekday();document.getElementById('dateBar').textContent='امروز از روی سیستم • شمسی: '+sh+' • میلادی: '+g+(w?' • '+w:'');var l=document.getElementById('todayLbl');if(l)l.textContent='('+sh+')';}
+function setToday(id){document.getElementById(id).value=todayShamsi();refreshDateBar()}
+function askYesNo(msg,onYes){document.getElementById('modalTxt').textContent=msg;document.getElementById('modalBack').style.display='flex';window._yesCb=onYes;}
+var KEY='anbar_db_v2';var db={products:[],warehouses:["انبار کل","انبار افغانستان","انبار پیر","انبار آریز"],entries:[],exits:[]};
+try{var raw=localStorage.getItem(KEY);if(raw)db=JSON.parse(raw);else{var old=localStorage.getItem('anbar_db_v1');if(old){var o=JSON.parse(old);db.products=o.products||[];db.entries=(o.entries||[]).map(function(e){e.warehouse=e.warehouse||"انبار کل";return e});db.exits=(o.exits||[]).map(function(e){e.warehouse=e.warehouse||"انبار کل";return e});}}}catch(e){}
+if(!db.warehouses||!db.warehouses.length)db.warehouses=["انبار کل","انبار افغانستان","انبار پیر","انبار آریز"];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('حافظه مرورگر پر است، پشتیبان بگیر')}renderAll()}
+var tmpItems=[];
+var _eSel='',_xSel='',_rSel='';
+var editEntryId=null, editExitId=null, editHavalehKey=null;
+var _eg=[], _hg=[];
+document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');['dashboard','products','warehouses','entry','exit','reports','backup'].forEach(function(t){document.getElementById('tab-'+t).style.display=(t===b.dataset.t?'block':'none')});window.scrollTo(0,0)}});
+document.getElementById('modalNo').onclick=function(){document.getElementById('modalBack').style.display='none';window._yesCb=null;};
+document.getElementById('modalYes').onclick=function(){document.getElementById('modalBack').style.display='none';var cb=window._yesCb;window._yesCb=null;if(cb)cb();};
+document.getElementById('modalBack').onclick=function(e){if(e.target===this){this.style.display='none';window._yesCb=null;}};
+function refreshWh(){var ew=document.getElementById('eWarehouse'),xw=document.getElementById('xWarehouse'),rw=document.getElementById('rWarehouse'),dw=document.getElementById('dashWarehouse');var ev=ew.value||"انبار کل",xv=xw.value||"انبار کل",rv=rw.value||"همه",dv=dw.value||"همه";ew.innerHTML=db.warehouses.map(function(w){return'<option>'+escH(w)+'</option>'}).join('');xw.innerHTML=ew.innerHTML;rw.innerHTML='<option>همه</option>'+db.warehouses.map(function(w){return'<option>'+escH(w)+'</option>'}).join('');dw.innerHTML='<option>همه</option>'+db.warehouses.map(function(w){return'<option>'+escH(w)+'</option>'}).join('');if(db.warehouses.includes(ev))ew.value=ev;if(db.warehouses.includes(xv))xw.value=xv;rw.value=(db.warehouses.includes(rv)||rv==="همه")?rv:"همه";dw.value=(db.warehouses.includes(dv)||dv==="همه")?dv:"همه"}
+function getProdByCode(c){return db.products.find(function(p){return String(p.code)===String(c)})||null}
+function addProduct(){var c=en(document.getElementById('pCode').value).trim(),n=document.getElementById('pName').value.trim();if(!c||!n){alert('کد و نام را وارد کن');return}if(db.products.some(function(p){return String(p.code)===String(c)})){alert('این کد تکراری است');return}db.products.push({code:c,name:n});document.getElementById('pCode').value='';document.getElementById('pName').value='';save()}
+function bulkAdd(){var t=document.getElementById('bulk').value.split('\n'),cnt=0;for(var i=0;i<t.length;i++){var line=t[i].trim();if(!line)continue;var m=line.split(/[-|،,;]/);var c=en(m[0]).trim();var nm=m.slice(1).join(' ').trim();if(!c||!nm)continue;if(db.products.some(function(p){return String(p.code)===String(c)}))continue;db.products.push({code:c,name:nm});cnt++}document.getElementById('bulk').value='';save();alert(fa(cnt)+' کالا اضافه شد')}
+function doDelProd(code){db.products=db.products.filter(function(p){return String(p.code)!==String(code)});if(String(_eSel)===String(code))_eSel='';if(String(_xSel)===String(code))_xSel='';if(String(_rSel)===String(code))_rSel='';save()}
+function addWarehouse(){var n=document.getElementById('wName').value.trim();if(!n){alert('نام انبار را بنویس');return}if(db.warehouses.includes(n)){alert('تکراری است');return}db.warehouses.push(n);document.getElementById('wName').value='';save()}
+function doDelWh(i){db.warehouses.splice(i,1);save()}
+function prodFilter(q){q=(q||'').trim();var nq=en(q);if(!q)return db.products.slice(0,80);return db.products.filter(function(p){return p.name.indexOf(q)>-1||String(p.code).indexOf(nq)>-1}).slice(0,80)}
+function drawProdLists(){
+var eq=document.getElementById('eProdSearch')?document.getElementById('eProdSearch').value:'';
+var xq=document.getElementById('xProdSearch')?document.getElementById('xProdSearch').value:'';
+var rq=document.getElementById('rProdSearch')?document.getElementById('rProdSearch').value:'';
+var el=document.getElementById('eProdList');
+if(el){var L1=prodFilter(eq);el.innerHTML=L1.length?L1.map(function(p){return'<div class="pitem '+(String(p.code)===String(_eSel)?'sel':'')+'" data-act="pick-e" data-code="'+escH(p.code)+'">'+escH(p.code)+' - '+escH(p.name)+'</div>'}).join(''):'<div class="muted" style="padding:8px">چیزی پیدا نشد</div>'}
+var xl=document.getElementById('xProdList');
+if(xl){var L2=prodFilter(xq);xl.innerHTML=L2.length?L2.map(function(p){return'<div class="pitem '+(String(p.code)===String(_xSel)?'sel':'')+'" data-act="pick-x" data-code="'+escH(p.code)+'">'+escH(p.code)+' - '+escH(p.name)+'</div>'}).join(''):'<div class="muted" style="padding:8px">چیزی پیدا نشد</div>'}
+var rl=document.getElementById('rProdList');
+if(rl){var L3=prodFilter(rq);var h='';if(!rq)h+='<div class="pitem '+(_rSel===''?'sel':'')+'" data-act="pick-r" data-code="">همه کالاها</div>';rl.innerHTML=h+(L3.map(function(p){return'<div class="pitem '+(String(p.code)===String(_rSel)?'sel':'')+'" data-act="pick-r" data-code="'+escH(p.code)+'">'+escH(p.code)+' - '+escH(p.name)+'</div>'}).join('')||'<div class="muted" style="padding:8px">کالایی نیست</div>')}
+var ec=document.getElementById('eProdChosen');
+if(ec){if(_eSel){var pe=getProdByCode(_eSel);ec.textContent=pe?('✅ انتخاب: '+pe.code+' - '+pe.name):'انتخاب نشده'}else ec.textContent='انتخاب نشده'}
+var xc=document.getElementById('xProdChosen');
+if(xc){if(_xSel){var px=getProdByCode(_xSel);xc.textContent=px?('✅ انتخاب: '+px.code+' - '+px.name):'انتخاب نشده'}else xc.textContent='انتخاب نشده'}
+var rc=document.getElementById('rProdChosen');
+if(rc){if(_rSel){var pr=getProdByCode(_rSel);rc.textContent=pr?('✅ انتخاب: '+pr.code+' - '+pr.name):'همه کالاها'}else rc.textContent='همه کالاها'}
+}
+function pickProd(which,code){code=String(code||'');if(which==='e'){_eSel=code}if(which==='x'){_xSel=code}if(which==='r'){_rSel=code}drawProdLists();}
+function clearProd(which){if(which==='e'){_eSel='';document.getElementById('eProdSearch').value=''}if(which==='x'){_xSel='';document.getElementById('xProdSearch').value=''}if(which==='r'){_rSel='';document.getElementById('rProdSearch').value=''}drawProdLists();}
+function addEntry(){if(editEntryId){alert('الان در حالت ویرایش هستی - ذخیره ویرایش را بزن');return}var d=normD(document.getElementById('eDate').value);if(!d){alert('تاریخ شمسی درست نیست');return}var w=document.getElementById('eWarehouse').value||"انبار کل";if(!_eSel){alert('کالا را جست‌وجو کن و لمس کن تا انتخاب شود');return}var p=getProdByCode(_eSel);if(!p){alert('اول کالا ثبت کن');return}var q=parseInt(en(document.getElementById('eQty').value));if(!(q>0)){alert('تعداد باید عدد مثبت باشد');return}var ds=document.getElementById('eDesc').value.trim();db.entries.push({id:anbarUuid(),date:d,warehouse:w,code:p.code,name:p.name,qty:q,desc:ds});document.getElementById('eQty').value='';save();}
+function startEditEntry(id){var e=db.entries.find(function(x){return String(x.id)===String(id)});if(!e)return;editEntryId=e.id;document.getElementById('eDate').value=e.date;document.getElementById('eWarehouse').value=e.warehouse||"انبار کل";_eSel=e.code;document.getElementById('eProdSearch').value=e.code+' '+e.name;document.getElementById('eQty').value=e.qty;document.getElementById('eDesc').value=e.desc||'';document.getElementById('entryAddBox').style.display='none';document.getElementById('entryEditBox').style.display='block';document.getElementById('editEntryInfo').textContent=e.date+' | '+e.code+' - '+e.name;drawProdLists();window.scrollTo(0,0);}
+function cancelEditEntry(){editEntryId=null;document.getElementById('entryAddBox').style.display='grid';document.getElementById('entryEditBox').style.display='none';document.getElementById('eQty').value='';}
+function saveEntryEdit(){if(!editEntryId)return;var e=db.entries.find(function(x){return String(x.id)===String(editEntryId)});if(!e){cancelEditEntry();return}var d=normD(document.getElementById('eDate').value);if(!d){alert('تاریخ درست نیست');return}var w=document.getElementById('eWarehouse').value||"انبار کل";if(!_eSel){alert('کالا انتخاب کن');return}var p=getProdByCode(_eSel);if(!p){alert('کالا معتبر نیست');return}var q=parseInt(en(document.getElementById('eQty').value));if(!(q>0)){alert('تعداد درست نیست');return}var ds=document.getElementById('eDesc').value.trim();e.date=d;e.warehouse=w;e.code=p.code;e.name=p.name;e.qty=q;e.desc=ds;cancelEditEntry();save();}
+function deleteEditingEntry(){if(!editEntryId)return;var id=editEntryId;askYesNo('این مورد ورود حذف شود؟',function(){cancelEditEntry();db.entries=db.entries.filter(function(x){return String(x.id)!==String(id)});save();});}
+function doDelEntry(id){if(String(editEntryId)===String(id))cancelEditEntry();db.entries=db.entries.filter(function(e){return String(e.id)!==String(id)});save();}
+function doDelEntryGroup(idx){var g=_eg[idx];if(!g)return;db.entries=db.entries.filter(function(e){return !(e.date===g.date&&(e.warehouse||'انبار کل')===g.warehouse)});save();}
+function buildEntryGroups(){var map={};db.entries.forEach(function(e){var wh=e.warehouse||'انبار کل';var k=e.date+'|||'+wh;if(!map[k])map[k]={key:k,date:e.date,warehouse:wh,items:[],sum:0,maxId:0};map[k].items.push(e);map[k].sum+=e.qty;var nid=parseFloat(e.id)||0;if(nid>map[k].maxId)map[k].maxId=nid;});var arr=Object.keys(map).map(function(k){return map[k]});arr.sort(function(a,b){if(a.date<b.date)return 1;if(a.date>b.date)return -1;return b.maxId-a.maxId;});return arr;}
+function renderEntryGroups(){var groups=buildEntryGroups().slice(0,15);_eg=groups;var box=document.getElementById('eGroups');if(!groups.length){box.innerHTML='<p class="muted">ورودی ثبت نشده</p>';return}var h='';for(var i=0;i<groups.length;i++){var g=groups[i];h+='<div class="gbox"><div class="ghead">📅 <b>'+fa(g.date)+'</b> | '+escH(g.warehouse)+' | جمع: <b>'+fa(g.sum)+'</b> ('+fa(g.items.length)+' قلم)</div>';h+='<table><tr><th>کالا / تعداد</th><th>ویرایش</th><th>حذف</th></tr>';var its=g.items.slice().sort(function(a,b){return b.id-a.id});for(var j=0;j<its.length;j++){var it=its[j];h+='<tr><td>'+escH(it.code)+' - '+escH(it.name)+'<br><b>'+fa(it.qty)+'</b>'+(it.desc?' <small>('+escH(it.desc)+')</small>':'')+'</td><td><button type="button" class="editb" data-act="edit-entry" data-id="'+it.id+'">ویرایش</button></td><td><button type="button" class="danger" data-act="del-entry" data-id="'+it.id+'">حذف</button></td></tr>';}h+='</table><div class="gbtns"><button type="button" class="danger" data-act="del-entry-group" data-i="'+i+'">حذف کل این تاریخ</button></div></div>';}box.innerHTML=h;}
+function addToHavaleh(){if(editExitId||editHavalehKey){alert('الان در حالت ویرایش هستی - اول انصراف بزن');return}if(!_xSel){alert('کالا را جست‌وجو و انتخاب کن');return}var p=getProdByCode(_xSel);if(!p){alert('کالا انتخاب کن');return}var q=parseInt(en(document.getElementById('xQty').value));if(!(q>0)){alert('تعداد درست نیست');return}tmpItems.push({code:p.code,name:p.name,qty:q});document.getElementById('xQty').value='';drawTmp();}
+function drawTmp(){var h='<tr><th>کالا</th><th>تعداد</th><th>✖</th></tr>';for(var i=0;i<tmpItems.length;i++){h+='<tr><td>'+escH(tmpItems[i].code)+' - '+escH(tmpItems[i].name)+'</td><td>'+fa(tmpItems[i].qty)+'</td><td><button type="button" class="danger" data-act="del-tmp" data-i="'+i+'">✖</button></td></tr>'}document.getElementById('tmpTable').innerHTML=h}
+function clearHavaleh(){tmpItems=[];drawTmp()}
+function saveHavaleh(){if(editExitId||editHavalehKey){alert('در حالت ویرایش هستی');return}var no=en(document.getElementById('xNo').value).trim(),rep=document.getElementById('xRep').value.trim(),d=normD(document.getElementById('xDate').value);var w=document.getElementById('xWarehouse').value||"انبار کل";if(!no){alert('شماره حواله لازم است');return}if(!rep){alert('نام نماینده لازم است');return}if(!d){alert('تاریخ درست نیست');return}if(!tmpItems.length){alert('حداقل یک کالا اضافه کن');return}var t=Date.now();var vid=anbarUuid();for(var i=0;i<tmpItems.length;i++){db.exits.push({id:anbarUuid(),voucher_id:vid,date:d,warehouse:w,no:no,rep:rep,code:tmpItems[i].code,name:tmpItems[i].name,qty:tmpItems[i].qty})}tmpItems=[];drawTmp();document.getElementById('xNo').value='';save();alert('حواله ثبت شد 🧾')}
+function havKey(e){return String(e.no)+'|||'+String(e.rep)}
+function buildHavalehGroups(){var map={};db.exits.forEach(function(e){var k=havKey(e);if(!map[k])map[k]={key:k,no:e.no,rep:e.rep,items:[],sum:0,dates:{},whs:{},maxId:0};map[k].items.push(e);map[k].sum+=e.qty;map[k].dates[e.date]=1;map[k].whs[e.warehouse||'انبار کل']=1;var nid=parseFloat(e.id)||0;if(nid>map[k].maxId)map[k].maxId=nid;});var arr=Object.keys(map).map(function(k){return map[k]});arr.sort(function(a,b){return b.maxId-a.maxId});return arr;}
+function renderHavalehGroups(){var groups=buildHavalehGroups().slice(0,20);_hg=groups;var box=document.getElementById('xGroups');if(!groups.length){box.innerHTML='<p class="muted">حواله‌ای نیست</p>';return}var h='';for(var i=0;i<groups.length;i++){var g=groups[i];var dates=Object.keys(g.dates).sort();var whs=Object.keys(g.whs);h+='<div class="gbox"><div class="ghead">🧾 حواله <b>'+fa(g.no)+'</b> - '+escH(g.rep)+'<br>تاریخ: '+fa(dates.join(' ، '))+' | '+escH(whs.join(' ، '))+'<br>جمع: <b>'+fa(g.sum)+'</b> ('+fa(g.items.length)+' قلم)</div>';h+='<table><tr><th>قلم</th><th>ویرایش</th><th>حذف</th></tr>';var its=g.items.slice().sort(function(a,b){return b.id-a.id});for(var j=0;j<its.length;j++){var it=its[j];h+='<tr><td>'+escH(it.code)+' - '+escH(it.name)+'<br><small>'+fa(it.date)+' | '+escH(it.warehouse||'')+'</small> : <b>'+fa(it.qty)+'</b></td><td><button type="button" class="editb" data-act="edit-exit" data-id="'+it.id+'">ویرایش</button></td><td><button type="button" class="danger" data-act="del-exit" data-id="'+it.id+'">حذف</button></td></tr>';}h+='</table><div class="gbtns"><button type="button" class="editb" data-act="edit-hav" data-i="'+i+'">ویرایش سربرگ</button><button type="button" class="danger" data-act="del-hav" data-i="'+i+'">حذف کل حواله</button></div></div>';}box.innerHTML=h;}
+function startEditExit(id){var e=db.exits.find(function(x){return String(x.id)===String(id)});if(!e)return;cancelHavalehHeadEdit();editExitId=e.id;document.getElementById('xNo').value=e.no;document.getElementById('xRep').value=e.rep;document.getElementById('xDate').value=e.date;document.getElementById('xWarehouse').value=e.warehouse||"انبار کل";_xSel=e.code;document.getElementById('xProdSearch').value=e.code+' '+e.name;document.getElementById('xQty').value=e.qty;document.getElementById('havalehCreateBox').style.display='none';document.getElementById('havalehHeadEditBox').style.display='none';document.getElementById('exitEditBox').style.display='block';document.getElementById('editExitInfo').textContent='حواله '+e.no+' | '+e.code+' - '+e.name;drawProdLists();window.scrollTo(0,0);}
+function cancelEditExit(){editExitId=null;document.getElementById('havalehCreateBox').style.display='block';document.getElementById('exitEditBox').style.display='none';document.getElementById('xQty').value='';}
+function saveExitEdit(){if(!editExitId)return;var e=db.exits.find(function(x){return String(x.id)===String(editExitId)});if(!e){cancelEditExit();return}var no=en(document.getElementById('xNo').value).trim(),rep=document.getElementById('xRep').value.trim(),d=normD(document.getElementById('xDate').value);var w=document.getElementById('xWarehouse').value||"انبار کل";if(!no||!rep||!d){alert('شماره، نماینده و تاریخ لازم است');return}if(!_xSel){alert('کالا انتخاب کن');return}var p=getProdByCode(_xSel);if(!p){alert('کالا معتبر نیست');return}var q=parseInt(en(document.getElementById('xQty').value));if(!(q>0)){alert('تعداد درست نیست');return}var metaChanged=(e.no!==no||e.rep!==rep||e.date!==d||e.warehouse!==w);if(metaChanged){e.voucher_id=anbarUuid();e.voucher_created_by=anbarUser.id}e.no=no;e.rep=rep;e.date=d;e.warehouse=w;e.code=p.code;e.name=p.name;e.qty=q;cancelEditExit();save();}
+function deleteEditingExit(){if(!editExitId)return;var id=editExitId;askYesNo('این قلم حذف شود؟',function(){cancelEditExit();db.exits=db.exits.filter(function(x){return String(x.id)!==String(id)});save();});}
+function doDelExit(id){if(String(editExitId)===String(id))cancelEditExit();db.exits=db.exits.filter(function(e){return String(e.id)!==String(id)});save();}
+function startEditHavaleh(idx){var g=_hg[idx];if(!g)return;cancelEditExit();editHavalehKey=g.key;document.getElementById('xNo').value=g.no;document.getElementById('xRep').value=g.rep;document.getElementById('xDate').value=g.items[0].date;document.getElementById('xWarehouse').value=g.items[0].warehouse||"انبار کل";document.getElementById('havalehCreateBox').style.display='none';document.getElementById('exitEditBox').style.display='none';document.getElementById('havalehHeadEditBox').style.display='block';document.getElementById('editHavalehInfo').textContent='حواله '+g.no+' - '+g.rep+' ('+g.items.length+' قلم)';window.scrollTo(0,0);}
+function cancelHavalehHeadEdit(){editHavalehKey=null;if(!editExitId)document.getElementById('havalehCreateBox').style.display='block';document.getElementById('havalehHeadEditBox').style.display='none';}
+function saveHavalehHeadEdit(){if(!editHavalehKey)return;var no=en(document.getElementById('xNo').value).trim(),rep=document.getElementById('xRep').value.trim(),d=normD(document.getElementById('xDate').value);var w=document.getElementById('xWarehouse').value||"انبار کل";if(!no){alert('شماره حواله لازم است');return}if(!rep){alert('نام نماینده لازم است');return}if(!d){alert('تاریخ درست نیست');return}db.exits.forEach(function(e){if(havKey(e)===editHavalehKey){e.no=no;e.rep=rep;e.date=d;e.warehouse=w}});cancelHavalehHeadEdit();save();}
+function doDelHavaleh(idx){var g=_hg[idx];if(!g)return;db.exits=db.exits.filter(function(e){return havKey(e)!==g.key});save();}
+function stockMap(upto,wh){var m={};db.products.forEach(function(p){m[p.code]={code:p.code,name:p.name,in:0,out:0}});db.entries.forEach(function(e){if(upto&&e.date>upto)return;if(wh&&wh!=="همه"&&e.warehouse!==wh)return;if(!m[e.code])m[e.code]={code:e.code,name:e.name,in:0,out:0};m[e.code].in+=e.qty});db.exits.forEach(function(e){if(upto&&e.date>upto)return;if(wh&&wh!=="همه"&&e.warehouse!==wh)return;if(!m[e.code])m[e.code]={code:e.code,name:e.name,in:0,out:0};m[e.code].out+=e.qty});return m}
+function renderAll(){refreshWh();refreshDateBar();drawProdLists();var t=todayShamsi();var dw=document.getElementById('dashWarehouse').value||"همه";var ein=0,eout=0;db.entries.forEach(function(e){if(e.date===t&&(dw==="همه"||e.warehouse===dw))ein+=e.qty});db.exits.forEach(function(e){if(e.date===t&&(dw==="همه"||e.warehouse===dw))eout+=e.qty});var sm=stockMap('',dw),tot=0;Object.keys(sm).forEach(function(k){tot+=sm[k].in-sm[k].out});document.getElementById('k1').textContent=fa(db.products.length);document.getElementById('k2').textContent=fa(ein);document.getElementById('k3').textContent=fa(eout);document.getElementById('k4').textContent=fa(tot);
+var q=(document.getElementById('dashSearch').value||'').trim();var h='<tr><th>کالا</th><th>موجودی</th></tr>';Object.keys(sm).sort().forEach(function(k){var r=sm[k];if(q&&!(r.name.includes(q)||String(r.code).includes(en(q))))return;var bal=r.in-r.out;h+='<tr><td>'+escH(r.code)+' - '+escH(r.name)+'<br><small>ورود '+fa(r.in)+' | خروج '+fa(r.out)+'</small></td><td><b>'+fa(bal)+'</b></td></tr>'});document.getElementById('dashTable').innerHTML=h;
+var pq=(document.getElementById('pSearch').value||'').trim();var ph='<tr><th>کالا</th><th>حذف</th></tr>';db.products.forEach(function(p){if(pq&&!(p.name.includes(pq)||String(p.code).includes(en(pq))))return;ph+='<tr><td>'+fa(p.code)+' - '+escH(p.name)+'</td><td><button type="button" class="danger" data-act="del-prod" data-code="'+escH(p.code)+'">حذف</button></td></tr>'});document.getElementById('pTable').innerHTML=ph;
+var wh='<tr><th>انبار</th><th>موجودی</th><th>حذف</th></tr>';db.warehouses.forEach(function(w,i){var s=stockMap('',w),tt=0;Object.keys(s).forEach(function(k){tt+=s[k].in-s[k].out});wh+='<tr><td>'+escH(w)+'</td><td>'+fa(tt)+'</td><td><button type="button" class="danger" data-act="del-wh" data-i="'+i+'">✖</button></td></tr>'});document.getElementById('wTable').innerHTML=wh;
+renderEntryGroups();renderHavalehGroups();
+document.getElementById('dbInfo').textContent='کالا: '+fa(db.products.length)+' | انبار: '+fa(db.warehouses.length)+' | ورود: '+fa(db.entries.length)+' | خروج: '+fa(db.exits.length);drawTmp()}
+document.addEventListener('click',function(ev){
+var b=ev.target&&ev.target.closest?ev.target.closest('[data-act]'):null;
+if(!b)return;
+var act=b.getAttribute('data-act');
+if(act==='del-prod'){var code=b.getAttribute('data-code');askYesNo('این کالا حذف شود؟',function(){doDelProd(code)});}
+else if(act==='del-wh'){var wi=parseInt(b.getAttribute('data-i'),10);var wn=db.warehouses[wi]||'';askYesNo(wn+' حذف شود؟ سوابق قبلی می‌ماند.',function(){doDelWh(wi)});}
+else if(act==='del-entry'){var eid=b.getAttribute('data-id');askYesNo('این مورد ورود حذف شود؟',function(){doDelEntry(eid)});}
+else if(act==='del-entry-group'){var egi=parseInt(b.getAttribute('data-i'),10);var gg=_eg[egi];if(gg)askYesNo('کل گروه تاریخ '+gg.date+' حذف شود؟',function(){doDelEntryGroup(egi)});}
+else if(act==='edit-entry'){startEditEntry(b.getAttribute('data-id'));}
+else if(act==='del-exit'){var xid=b.getAttribute('data-id');askYesNo('این قلم حذف شود؟',function(){doDelExit(xid)});}
+else if(act==='edit-exit'){startEditExit(b.getAttribute('data-id'));}
+else if(act==='del-hav'){var hi=parseInt(b.getAttribute('data-i'),10);var hg=_hg[hi];if(hg)askYesNo('کل حواله '+hg.no+' - '+hg.rep+' حذف شود؟',function(){doDelHavaleh(hi)});}
+else if(act==='edit-hav'){startEditHavaleh(parseInt(b.getAttribute('data-i'),10));}
+else if(act==='del-tmp'){var ti=parseInt(b.getAttribute('data-i'),10);tmpItems.splice(ti,1);drawTmp();}
+else if(act==='pick-e'){pickProd('e',b.getAttribute('data-code'));}
+else if(act==='pick-x'){pickProd('x',b.getAttribute('data-code'));}
+else if(act==='pick-r'){pickProd('r',b.getAttribute('data-code'));}
+});
+document.getElementById('dashSearch').oninput=renderAll;document.getElementById('pSearch').oninput=renderAll;document.getElementById('dashWarehouse').onchange=renderAll;
+document.getElementById('eProdSearch').oninput=drawProdLists;document.getElementById('xProdSearch').oninput=drawProdLists;document.getElementById('rProdSearch').oninput=drawProdLists;
+function getFilters(){var f=normD(document.getElementById('rFrom').value)||'0000/00/00',t=normD(document.getElementById('rTo').value)||'9999/99/99';var w=document.getElementById('rWarehouse').value||'همه';var pfCode=_rSel||'';return{f:f,t:t,w:w,pfCode:pfCode}}
+function runReports(){var fl=getFilters();var ents=db.entries.filter(function(e){return e.date>=fl.f&&e.date<=fl.t&&(fl.w==="همه"||e.warehouse===fl.w)&&(!fl.pfCode||String(e.code)===String(fl.pfCode))});var exts=db.exits.filter(function(e){return e.date>=fl.f&&e.date<=fl.t&&(fl.w==="همه"||e.warehouse===fl.w)&&(!fl.pfCode||String(e.code)===String(fl.pfCode))});
+var agg={};ents.forEach(function(e){agg[e.code]=agg[e.code]||{name:e.name,q:0};agg[e.code].q+=e.qty});var s1=0;var h1='<h2>الف) بسته‌بندی '+fa(fl.f)+' تا '+fa(fl.t)+' ('+escH(fl.w)+')</h2><table><tr><th>کالا</th><th>جمع</th></tr>';Object.keys(agg).sort().forEach(function(k){h1+='<tr><td>'+fa(k)+' - '+escH(agg[k].name)+'</td><td>'+fa(agg[k].q)+'</td></tr>';s1+=agg[k].q});h1+='<tr><th>جمع کل</th><th>'+fa(s1)+'</th></tr></table>';
+var sm=stockMap(fl.t,fl.w);var h2='<h2>ب) موجودی تا '+fa(fl.t)+' ('+escH(fl.w)+')</h2><table><tr><th>کالا</th><th>موجودی</th></tr>';Object.keys(sm).sort().forEach(function(k){var r=sm[k];if(fl.pfCode&&String(k)!==String(fl.pfCode))return;h2+='<tr><td>'+fa(k)+' - '+escH(r.name)+'<br><small>ورود '+fa(r.in)+' | خروج '+fa(r.out)+'</small></td><td><b>'+fa(r.in-r.out)+'</b></td></tr>'});h2+='</table>';
+var hv={};exts.forEach(function(e){var k=e.date+'|'+e.no+'|'+e.rep+'|'+(e.warehouse||'');hv[k]=hv[k]||{items:[],sum:0};hv[k].items.push(e);hv[k].sum+=e.qty});var h3='<h2>ج) حواله‌ها</h2>';var keys=Object.keys(hv).sort();if(!keys.length)h3+='<p class="muted">حواله‌ای نیست</p>';keys.forEach(function(k){var p=k.split('|');h3+='<p><b>حواله '+fa(p[1])+' - '+escH(p[2])+' - '+fa(p[0])+' ('+fa(hv[k].sum)+')</b></p><table><tr><th>کالا</th><th>تعداد</th></tr>';hv[k].items.forEach(function(it){h3+='<tr><td>'+escH(it.code)+' - '+escH(it.name)+'</td><td>'+fa(it.qty)+'</td></tr>'});h3+='</table>'});
+document.getElementById('repOut').innerHTML=h1+h2+h3;window._last={fl:fl,ents:ents,exts:exts,agg:agg,sm:sm}}
+function printReport(){if(!document.getElementById('repOut').innerHTML){alert('اول نمایش گزارش را بزن');return}document.getElementById('printArea').innerHTML='<h3 style="text-align:center">گزارش انبار - '+todayShamsi()+'</h3>'+document.getElementById('repOut').innerHTML;window.print()}
+function exportExcel(){if(!window._last||!document.getElementById('repOut').innerHTML){alert('اول نمایش گزارش را بزن');return}var L=window._last;function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}var h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>';h+='<table border="1"><tr><th>کد</th><th>کالا</th><th>جمع بسته‌بندی</th></tr>';Object.keys(L.agg).sort().forEach(function(k){h+='<tr><td>'+k+'</td><td>'+esc(L.agg[k].name)+'</td><td>'+L.agg[k].q+'</td></tr>'});h+='</table><table border="1"><tr><th>کد</th><th>کالا</th><th>ورود</th><th>خروج</th><th>موجودی</th></tr>';Object.keys(L.sm).sort().forEach(function(k){var r=L.sm[k];h+='<tr><td>'+k+'</td><td>'+esc(r.name)+'</td><td>'+r.in+'</td><td>'+r.out+'</td><td>'+(r.in-r.out)+'</td></tr>'});h+='</table><table border="1"><tr><th>تاریخ</th><th>حواله</th><th>نماینده</th><th>انبار</th><th>کد</th><th>کالا</th><th>تعداد</th></tr>';L.exts.forEach(function(e){h+='<tr><td>'+e.date+'</td><td>'+e.no+'</td><td>'+esc(e.rep)+'</td><td>'+esc(e.warehouse||'')+'</td><td>'+e.code+'</td><td>'+esc(e.name)+'</td><td>'+e.qty+'</td></tr>'});h+='</table></body></html>';var blob=new Blob(["\ufeff"+h],{type:'application/vnd.ms-excel'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gozaresh-anbar.xls';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
+function exportDB(){var blob=new Blob([JSON.stringify(db)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='anbar-'+todayShamsi().replace(/\//g,'-')+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
+function importDB(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.products&&d.entries&&d.exits){if(!d.warehouses)d.warehouses=["انبار کل"];db=d;db.entries.forEach(function(e){if(!anbarIsUuid(e.id))e.id=anbarUuid()});var importedVoucherIds={};db.exits.forEach(function(e){if(!anbarIsUuid(e.id))e.id=anbarUuid();var vk=havKey(e)+'|'+e.date+'|'+(e.warehouse||'انبار کل');if(!importedVoucherIds[vk])importedVoucherIds[vk]=anbarUuid();e.voucher_id=importedVoucherIds[vk];e.voucher_created_by=anbarUser.id;e.created_by=e.created_by||anbarUser.id});_eSel='';_xSel='';_rSel='';editEntryId=null;editExitId=null;editHavalehKey=null;save();alert('بازیابی شد')}else alert('فایل معتبر نیست')}catch(e){alert('خطا در فایل')}};r.readAsText(f)}
+function wipe(){askYesNo('همه اطلاعات پاک شود؟ اول مطمئن شو پشتیبان گرفته‌ای!',function(){askYesNo('واقعا مطمئنی؟ این کار برگشت ندارد!',function(){db={products:[],warehouses:["انبار کل"],entries:[],exits:[]};_eSel='';_xSel='';_rSel='';editEntryId=null;editExitId=null;editHavalehKey=null;save();})});}
+if(window.navigator.standalone){document.getElementById('installTip').style.display='none'}
+setToday('eDate');setToday('xDate');
+try{document.getElementById('rFrom').value=todayShamsi().slice(0,7)+'/01';document.getElementById('rTo').value=todayShamsi()}catch(e){}
+refreshDateBar();
+setInterval(refreshDateBar,30000);
+
+/* Shared cloud storage and authentication — reuses the existing personnel apps project */
+const ANBAR_SUPABASE_URL='https://egedatxfvsdhrztfoana.supabase.co';
+const ANBAR_SUPABASE_KEY='sb_publishable_T1fK_SjkuTC9qIsCnHTOIg_nbzYggXv';
+var anbarCloud=null,anbarUser=null,anbarProfile=null,anbarIsAdmin=false,anbarReady=false,anbarSnapshot=null,anbarSyncChain=Promise.resolve();
+function anbarUuid(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})}
+function anbarIsUuid(v){return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(v||''))}
+function anbarMsg(t,ok){var e=document.getElementById('authMsg');if(e){e.textContent=t||'';e.style.color=ok?'#047857':'#b91c1c'}}
+function sendAnbarMagicLink(){var email=document.getElementById('authEmail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){anbarMsg('ایمیل معتبر وارد کنید.',false);return}var b=document.getElementById('authSend');b.disabled=true;anbarCloud.auth.signInWithOtp({email:email,options:{emailRedirectTo:location.href.split('#')[0]}}).then(function(r){if(r.error)throw r.error;anbarMsg('لینک ورود ارسال شد. ایمیل را باز کنید و لینک را در همین مرورگر بزنید.',true)}).catch(function(e){anbarMsg('ارسال لینک ناموفق بود: '+e.message,false)}).finally(function(){b.disabled=false})}
+function anbarLoadScript(){var urls=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];var i=0;function next(){if(window.supabase&&window.supabase.createClient){anbarCloud=window.supabase.createClient(ANBAR_SUPABASE_URL,ANBAR_SUPABASE_KEY);anbarStart();return}if(i>=urls.length){anbarMsg('کتابخانه اتصال بارگذاری نشد؛ اتصال اینترنت را بررسی کنید.',false);return}var sc=document.createElement('script');sc.src=urls[i++];sc.onload=next;sc.onerror=next;document.head.appendChild(sc)}next()}
+async function anbarStart(){try{var ss=await anbarCloud.auth.getSession();if(ss.error)throw ss.error;if(!ss.data.session){document.getElementById('authGate').style.display='flex';return}anbarUser=ss.data.session.user;var pr=await anbarCloud.from('profiles').select('id,email,role').eq('id',anbarUser.id).maybeSingle();if(pr.error)throw pr.error;if(!pr.data){await anbarCloud.auth.signOut();anbarMsg('این ایمیل هنوز توسط مدیر مجاز نشده است.',false);return}anbarProfile=pr.data;anbarIsAdmin=pr.data.role==='admin';await anbarCloudLoad();document.getElementById('authGate').style.display='none';document.getElementById('userBar').style.display='flex';document.getElementById('signedUser').textContent=pr.data.email+(anbarIsAdmin?' • مدیر':'');document.getElementById('adminOpen').style.display=anbarIsAdmin?'inline-block':'none';}catch(e){document.getElementById('authGate').style.display='flex';anbarMsg('خطا در ورود یا دریافت اطلاعات: '+e.message,false)}}
+async function anbarCloudLoad(){var names=['anbar_products','anbar_warehouses','anbar_entries','anbar_vouchers','anbar_exits'];var rs=await Promise.all(names.map(function(n){return anbarCloud.from(n).select('*')}));rs.forEach(function(r){if(r.error)throw r.error});var p=rs[0].data||[],w=rs[1].data||[],enr=rs[2].data||[],vh=rs[3].data||[],ex=rs[4].data||[];if(!w.length){var defaults=['انبار کل','انبار افغانستان','انبار پیر','انبار آریز'];var seed=await anbarCloud.from('anbar_warehouses').upsert(defaults.map(function(name){return{name:name,created_by:anbarUser.id}}),{onConflict:'name'});if(seed.error)throw seed.error;w=defaults.map(function(name){return{name:name,created_by:anbarUser.id}})}var vm={};vh.forEach(function(v){vm[v.id]=v});db={products:p.map(function(x){return{code:x.code,name:x.name,created_by:x.created_by}}),warehouses:w.map(function(x){return x.name}),entries:enr.map(function(x){return{id:x.id,date:x.date_j,warehouse:x.warehouse,code:x.product_code,name:x.product_name,qty:Number(x.qty),desc:x.description||'',created_by:x.created_by}}),exits:ex.map(function(x){var v=vm[x.voucher_id]||{};return{id:x.id,voucher_id:x.voucher_id,date:v.date_j||'',warehouse:v.warehouse||'انبار کل',no:v.voucher_no||'',rep:v.rep||'',code:x.product_code,name:x.product_name,qty:Number(x.qty),created_by:x.created_by,voucher_created_by:v.created_by}})};if(!db.warehouses.length)db.warehouses=['انبار کل'];db.entries.forEach(function(x){if(!anbarIsUuid(x.id))x.id=anbarUuid()});db.exits.forEach(function(x){if(!anbarIsUuid(x.id))x.id=anbarUuid()});anbarSnapshot=JSON.parse(JSON.stringify(db));anbarReady=true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}renderAll()}
+function anbarRows(state){var vouchers={},exits=[];(state.exits||[]).forEach(function(e){var id=e.voucher_id;if(!id){id=anbarUuid();e.voucher_id=id}if(!vouchers[id])vouchers[id]={id:id,voucher_no:e.no,rep:e.rep,date_j:e.date,warehouse:e.warehouse||'انبار کل',created_by:e.voucher_created_by||anbarUser.id};if(!anbarIsUuid(e.id))e.id=anbarUuid();exits.push({id:e.id,voucher_id:id,product_code:String(e.code),product_name:e.name,qty:Number(e.qty),created_by:e.created_by||anbarUser.id})});return{products:state.products.map(function(x){return{code:String(x.code),name:x.name,created_by:x.created_by||anbarUser.id}}),warehouses:state.warehouses.map(function(x){return{name:x,created_by:anbarUser.id}}),entries:state.entries.map(function(x){if(!anbarIsUuid(x.id))x.id=anbarUuid();return{id:x.id,date_j:x.date,warehouse:x.warehouse||'انبار کل',product_code:String(x.code),product_name:x.name,qty:Number(x.qty),description:x.desc||'',created_by:x.created_by||anbarUser.id}}),vouchers:Object.keys(vouchers).map(function(k){return vouchers[k]}),exits:exits}}
+async function anbarSyncOne(table,oldRows,newRows,key,fields){var om={},nm={};oldRows.forEach(function(x){om[String(x[key])]=x});newRows.forEach(function(x){nm[String(x[key])]=x});var dels=Object.keys(om).filter(function(k){return !nm[k]});for(var i=0;i<dels.length;i++){var d=await anbarCloud.from(table).delete().eq(key,dels[i]);if(d.error)throw d.error}var ups=[];Object.keys(nm).forEach(function(k){var a=om[k],b=nm[k];if(!a||fields.some(function(f){return String(a[f]??'')!==String(b[f]??'')}))ups.push(b)});if(ups.length){var u=await anbarCloud.from(table).upsert(ups,{onConflict:key});if(u.error)throw u.error}}
+async function anbarSync(){if(!anbarReady||!anbarSnapshot)return;var before=anbarRows(anbarSnapshot),after=anbarRows(db);try{await anbarSyncOne('anbar_products',before.products,after.products,'code',['name','created_by']);await anbarSyncOne('anbar_warehouses',before.warehouses,after.warehouses,'name',['created_by']);await anbarSyncOne('anbar_entries',before.entries,after.entries,'id',['date_j','warehouse','product_code','product_name','qty','description','created_by']);await anbarSyncOne('anbar_vouchers',before.vouchers,after.vouchers,'id',['voucher_no','rep','date_j','warehouse','created_by']);await anbarSyncOne('anbar_exits',before.exits,after.exits,'id',['voucher_id','product_code','product_name','qty','created_by']);anbarSnapshot=JSON.parse(JSON.stringify(db));try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}catch(e){alert('ذخیره در پایگاه داده مشترک ناموفق بود: '+e.message+'\nلطفاً صفحه را تازه‌سازی کنید و دوباره بررسی کنید.')}}
+// Save changes locally for immediate UI feedback, then synchronize only changed rows (never replace whole tables).
+save=function(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}renderAll();if(anbarReady)anbarSyncChain=anbarSyncChain.then(anbarSync)};
+async function anbarLogout(){if(anbarCloud)await anbarCloud.auth.signOut();location.reload()}
+function openAnbarAdmin(){if(!anbarIsAdmin)return;document.getElementById('adminPanel').style.display='block';loadAnbarAllowed();document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'})}
+function closeAnbarAdmin(){document.getElementById('adminPanel').style.display='none'}
+async function loadAnbarAllowed(){var r=await anbarCloud.from('allowed_users').select('email').order('email');if(r.error){document.getElementById('allowedTable').innerHTML='<tr><td>'+escH(r.error.message)+'</td></tr>';return}var h='<tr><th>ایمیل مجاز</th><th>عملیات</th></tr>';(r.data||[]).forEach(function(x){h+='<tr><td>'+escH(x.email)+'</td><td><button class="danger" onclick="removeAnbarAllowedUser('+JSON.stringify(x.email).replace(/</g,'\\u003c')+')">لغو دسترسی</button></td></tr>'});document.getElementById('allowedTable').innerHTML=h||'<tr><td>کاربری ثبت نشده است</td></tr>'}
+async function addAnbarAllowedUser(){if(!anbarIsAdmin)return;var email=document.getElementById('newAllowedEmail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('allowedMsg').textContent='ایمیل معتبر وارد کنید.';return}var r=await anbarCloud.from('allowed_users').upsert({email:email},{onConflict:'email'});if(r.error){document.getElementById('allowedMsg').textContent=r.error.message;return}document.getElementById('newAllowedEmail').value='';document.getElementById('allowedMsg').textContent='کاربر مجاز شد.';loadAnbarAllowed()}
+async function removeAnbarAllowedUser(email){if(!anbarIsAdmin||email===anbarProfile.email)return;if(!confirm('دسترسی '+email+' لغو شود؟'))return;var r=await anbarCloud.from('allowed_users').delete().eq('email',email);if(r.error){alert(r.error.message);return}loadAnbarAllowed()}
+// Voucher creation is committed atomically through a database function.
+var _originalSaveHavaleh=saveHavaleh;
+saveHavaleh=async function(){if(!anbarReady){alert('ابتدا وارد برنامه شوید.');return}if(editExitId||editHavalehKey){alert('در حالت ویرایش هستی');return}var no=en(document.getElementById('xNo').value).trim(),rep=document.getElementById('xRep').value.trim(),d=normD(document.getElementById('xDate').value),w=document.getElementById('xWarehouse').value||'انبار کل';if(!no||!rep||!d||!tmpItems.length){alert('شماره حواله، نماینده، تاریخ و حداقل یک کالا لازم است');return}var r=await anbarCloud.rpc('anbar_create_voucher',{p_voucher_no:no,p_rep:rep,p_date_j:d,p_warehouse:w,p_items:tmpItems.map(function(x){return{code:String(x.code),name:x.name,qty:Number(x.qty)}})});if(r.error){alert('ثبت حواله انجام نشد: '+r.error.message);return}tmpItems=[];drawTmp();document.getElementById('xNo').value='';await anbarCloudLoad();alert('حواله ثبت شد 🧾')};
+anbarLoadScript();
+</script>
+</body>
+</html>
